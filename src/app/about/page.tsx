@@ -16,7 +16,7 @@ const instagram = links.find((l) => l.label === "Instagram")?.href ?? "#";
 export default function About() {
   return (
     <main className="mx-auto flex w-full max-w-[688px] flex-col gap-10 px-6 py-18 text-[15px] leading-6 tracking-[-0.1px]">
-      <Link href="/" className="text-sm text-dim hover:text-ink">
+      <Link data-tap href="/" className="text-sm text-dim hover:text-ink">
         ← Paul Bassey
       </Link>
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Nothing_You_Could_Do } from "next/font/google";
 import localFont from "next/font/local";
 import { Loader } from "@/components/loader";
@@ -31,6 +31,9 @@ const geistSerif = localFont({
 const title = "Paul Bassey — Brand and product designer";
 const description =
   "Brand and product designer in Lagos. Design Lead at OneStudios, helping fintech and consumer teams go from idea to launch.";
+
+// Phone browsers tint their address bar to match the page.
+export const viewport: Viewport = { themeColor: "#fafaf8" };
 
 export const metadata: Metadata = {
   // Share images need an absolute address: Vercel's production domain when

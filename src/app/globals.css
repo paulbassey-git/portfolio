@@ -339,3 +339,14 @@ html[data-loaded] { --intro-delay: 0s; }
 @media (prefers-reduced-motion: reduce) {
   .peek-head, .peek-eyes { animation: none; transform: none; }
 }
+
+/* Touch screens: give the small text links (footer, back link) a thumb-sized
+   tap area. The padding and the matching negative margin cancel out, so the
+   layout doesn't move. */
+@media (pointer: coarse) {
+  footer a,
+  [data-tap] {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+}

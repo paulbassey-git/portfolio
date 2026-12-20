@@ -312,7 +312,12 @@ export function ProjectSlider({
     };
 
     // Wheel.
+    // Sideways scrolling (a trackpad swipe, or Shift + mouse wheel) moves the
+    // strip; plain up/down wheel scrolling is left to the page, so a mouse
+    // wheel (most Windows PCs) never gets stuck over the slider.
     const onWheel = (e: WheelEvent) => {
+      const sideways = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!sideways) return;
       e.preventDefault();
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const v = Math.sign(d) * Math.min(Math.abs(d), 150);
@@ -366,6 +371,13 @@ export function ProjectSlider({
       N -= dx * (touch ? 0.01 : DRAG_SPEED);
       F = true;
     };
+    // A vertical swipe on a phone: the browser scrolls the page instead and
+    // cancels the pointer, so drop the drag and let the strip settle.
+    const onCancel = () => {
+      if (!dragging) return;
+      dragging = false;
+      settle(150);
+    };
     const onUp = (e: PointerEvent) => {
       if (!dragging) return;
       dragging = false;
@@ -414,6 +426,7 @@ export function ProjectSlider({
     stage.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
     stage.addEventListener("click", onClick, true);
     stage.addEventListener("keydown", onKey);
     raf = requestAnimationFrame(frame);
@@ -429,6 +442,7 @@ export function ProjectSlider({
       stage.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
       stage.removeEventListener("click", onClick, true);
       stage.removeEventListener("keydown", onKey);
     };
@@ -445,7 +459,7 @@ export function ProjectSlider({
       <div className={columnClass}>
         <div
           ref={rowRef}
-          className="flex max-w-[560px] items-center justify-between gap-4"
+          className="relative z-20 flex max-w-[560px] items-center justify-between gap-4"
         >
           <h2
             id={headingId}
@@ -453,7 +467,8 @@ export function ProjectSlider({
           >
             Selected work{" "}
             <span className="font-mono text-[14px] font-normal tracking-normal text-dim uppercase">
-              (drag or scroll)
+              <span className="sm:hidden">(swipe)</span>
+              <span className="max-sm:hidden">(drag or scroll)</span>
             </span>
           </h2>
           <div className="flex gap-2">
@@ -475,7 +490,7 @@ export function ProjectSlider({
           role="region"
           aria-roledescription="carousel"
           aria-label="Selected work. Drag, scroll or use the arrow keys."
-          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-none select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
+          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y max-sm:left-1/2 max-sm:-my-[13vw] max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
           style={{
             aspectRatio: `${FRAME_W} / ${VISIBLE_H}`,
             // Both fades apply together (intersect multiplies them).
@@ -536,10 +551,10 @@ export function ProjectSlider({
           band under the cards. The pair spans the text column, so the right
           button ends where the footer text ends. */}
         <div
-          className={`${columnClass} pointer-events-none absolute inset-x-0 -bottom-3 z-10 flex justify-between gap-3`}
+          className={`${columnClass} pointer-events-none relative z-20 mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:absolute sm:inset-x-0 sm:-bottom-3 sm:mt-0 sm:flex-nowrap sm:items-stretch`}
         >
           {/* The secondary rainbow button, as on "Download résumé". */}
-          <Link href="/archive" className={cn(rainbowSecondaryClasses, "pointer-events-auto rounded-full px-[18px]")}>
+          <Link href="/archive" className={cn(rainbowSecondaryClasses, "pointer-events-auto shrink-0 rounded-full px-[18px] whitespace-nowrap")}>
             <span className="relative z-10 inline-flex items-center">See all selected works</span>
           </Link>
           {/* The peeking kid and the handwritten "scroll down" (static),
@@ -555,7 +570,7 @@ export function ProjectSlider({
                   .getElementById("after-work")
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="pointer-events-auto -mb-1 inline-flex h-11 -translate-y-[12.5px] items-end gap-1 px-1 pb-1 text-ink hover:text-dim"
+            className="pointer-events-auto -mb-1 ml-auto inline-flex h-11 shrink-0 items-end gap-1 px-1 pb-1 whitespace-nowrap text-ink hover:text-dim sm:-translate-y-[12.5px]"
           >
             <Peeker ref={peekRef} />
             {/* Keyed so the words write themselves afresh when they change. */}
