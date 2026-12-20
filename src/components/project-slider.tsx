@@ -1,0 +1,637 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import type { Project } from "@/lib/projects";
+
+import { Peeker } from "./peeker";
+import { FRAME_W, SliderGL, VISIBLE_H, unitPx } from "./slider-gl";
+
+/**
+ * Project slider: a port of the Framer "Scroll3DSlider" component as set on
+ * the Framer site (horizontal, aspect 1.5, heights 1–1.5 from Framer's own
+ * hash, gap 0.05, distortion 2.5, smoothing 10%, momentum 80%, wheel and drag
+ * speed 20%, no snap, no autoplay, link indicator, reduced motion respected).
+ * The motion code below follows Framer's frame loop and input handlers.
+ *
+ * WebGL draws the slides (slider-gl.ts). Invisible links sit on top of each
+ * slide so keyboard focus and screen readers still work.
+ */
+const ASPECT = 1.5;
+const MIN_H = 1;
+const MAX_H = 1.5;
+const GAP = 0.05;
+const DISTORTION = 2.5;
+const SMOOTHING = (10 / 100) * 0.5;
+const FRICTION = 0.8 + (80 / 100) * 0.19;
+const WHEEL_SPEED = (20 / 100) * 0.05;
+const DRAG_SPEED = (20 / 100) * 0.05;
+
+// Framer's height hash: golden-ratio sequence per slide index.
+const hash = (i: number) => ((i * 0x9e3779b1) >>> 0) / 4294967296;
+const mod = (a: number, b: number) => ((a % b) + b) % b;
+const pad = (n: number) => String(n).padStart(2, "0");
+// Intro: the strip starts this far (world units) to the side and glides in.
+const INTRO_DISTANCE = 0.9;
+// Earliest the glide may start (ms after mount), so it overlaps the fade-in.
+const INTRO_DELAY = 250;
+// World units → CSS: px per unit is this many cqw of the stage width.
+const UNIT_CQW = 24.353;
+// Framer fades the slider's outer 117px of 1028px into the page.
+const EDGE_FADE = `${((117 / FRAME_W) * 100).toFixed(1)}%`;
+// A second, twice-as-wide fade layered on top, so the edges dissolve further.
+const EDGE_FADE_2 = `${((234 / FRAME_W) * 100).toFixed(1)}%`;
+const edgeMask = (w: string) =>
+  `linear-gradient(90deg, transparent, #000 ${w}, #000 calc(100% - ${w}), transparent)`;
+
+// Push the arrows this many px past the heading's longest line.
+const ARROWS_NUDGE = 2;
+
+const coverSrc = (p: Project) =>
+  p.cover?.src ?? `/images/placeholders/${p.slug}.png`;
+
+export function ProjectSlider({
+  projects,
+  headingId,
+  columnClass,
+}: {
+  projects: Project[];
+  headingId: string;
+  columnClass: string;
+}) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  // End the arrow row where the intro heading's longest line ends. Line breaks
+  // change with the window and the font, so measure again on resize.
+  useEffect(() => {
+    const row = rowRef.current;
+    const target = document.querySelector<HTMLElement>("[data-arrows-align]");
+    if (!row || !target) return;
+    const measure = () => {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const right = Math.max(
+        ...[...range.getClientRects()].map((r) => r.right),
+      );
+      const left = row.getBoundingClientRect().left;
+      if (Number.isFinite(right) && right > left)
+        row.style.maxWidth = `${Math.round(right - left) + ARROWS_NUDGE}px`;
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(target);
+    return () => ro.disconnect();
+  }, []);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const flatRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const peekRef = useRef<SVGSVGElement>(null);
+  const api = useRef<{ go: (i: number) => void; active: number } | null>(null);
+  // At the bottom of the page the handwritten "scroll down" turns into
+  // "scroll up" and takes the reader back to the top.
+  const [atBottom, setAtBottom] = useState(false);
+  useEffect(() => {
+    const check = () =>
+      setAtBottom(
+        window.scrollY > 40 &&
+          window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 24,
+      );
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+  const [active, setActive] = useState(() =>
+    Math.max(
+      0,
+      projects.findIndex((p) => p.cover),
+    ),
+  );
+
+  const layout = useMemo(() => {
+    const h = projects.map((_, i) => MIN_H + hash(i) * (MAX_H - MIN_H));
+    const w = h.map((x) => x * ASPECT);
+    const offset: number[] = [];
+    let x = 0;
+    w.forEach((wi, i) => {
+      if (i === 0) {
+        offset.push(0);
+        x = wi / 2;
+      } else {
+        x += GAP + wi / 2;
+        offset.push(x);
+        x += wi / 2;
+      }
+    });
+    const total = x + GAP + w[0] / 2;
+    // Lay the strip out right to left in the math, so on screen each next
+    // project sits to the right and the counter counts up when moving right.
+    for (let i = 0; i < offset.length; i++) offset[i] = -offset[i];
+    const half = total / 2;
+    // Where each card sits when the page first paints: centred on the first
+    // project with a cover, shifted by the intro distance.
+    const first = Math.max(
+      0,
+      projects.findIndex((p) => p.cover),
+    );
+    const m0 = offset[first] - INTRO_DISTANCE;
+    const start = offset.map(
+      (o) => mod(-(o - mod(m0, total)) + half, total) - half,
+    );
+    return { h, w, offset, total, half, first, m0, start };
+  }, [projects]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const { h, w, offset, total, half, first, m0 } = layout;
+    const n = projects.length;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const glr = canvasRef.current
+      ? SliderGL.create(
+          canvasRef.current,
+          projects.map((p, i) => ({ w: w[i], h: h[i], src: coverSrc(p) })),
+        )
+      : null;
+
+    // Framer's state: M current, N target, P momentum, F "active input".
+    let M = 0,
+      N = 0,
+      P = 0,
+      F = false;
+    let last = 0,
+      te = 0,
+      I = 0,
+      L = 0,
+      ne = 0,
+      re = 0;
+    const ring = [0, 0, 0, 0, 0];
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let raf = 0;
+    let activeIndex = -1;
+    const settle = (ms: number) => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => (F = false), ms);
+    };
+    const kick = (x: number) => {
+      I = Math.min(1, I + x);
+    };
+    // Start where the flat cards were painted, then glide to the first
+    // project with a cover once every 3D cover is ready (all at once).
+    N = offset[first];
+    M = reduce.matches ? N : m0;
+    // On a full page load, wait for the loading screen to finish first.
+    let earliest = performance.now() + INTRO_DELAY;
+    const loader = document.querySelector<HTMLElement>("[data-loader]");
+    let loaderDone =
+      !loader ||
+      document.documentElement.hasAttribute("data-loaded") ||
+      getComputedStyle(loader).display === "none";
+    const onLoaderEnd = (e: AnimationEvent) => {
+      if (e.animationName !== "loader-done") return;
+      loaderDone = true;
+      earliest = performance.now() + INTRO_DELAY;
+    };
+    if (!loaderDone) loader?.addEventListener("animationend", onLoaderEnd);
+    let started = false;
+
+    const go = (i: number) => {
+      let t = offset[i] - mod(N, total);
+      if (t > half) t -= total;
+      if (t < -half) t += total;
+      kick(Math.min(1, Math.abs(t) * 0.4));
+      N += t;
+      F = true;
+      settle(600);
+    };
+    const nudge = (e: number) => {
+      kick(Math.abs(e) * 0.3);
+      N += e;
+      F = true;
+      settle(300);
+    };
+    api.current = { go, active: 0 };
+
+    const positions = new Array<number>(n).fill(0);
+    const frame = (time: number) => {
+      raf = requestAnimationFrame(frame);
+      const motion = !reduce.matches;
+      const dt = Math.min(last ? (time - last) / 1000 : 0.016, 0.1);
+      last = time;
+      const c = M;
+      if (motion && F) {
+        N += P;
+        P *= FRICTION;
+        if (Math.abs(P) < 0.001) P = 0;
+      }
+      if (!started && loaderDone && (!glr || glr.ready) && time >= earliest) {
+        started = true;
+        // Swap the flat cards for the 3D ones; both sit in the same place.
+        if (glr) stage.dataset.ready = "";
+      }
+      if (started) M += (N - M) * SMOOTHING;
+      if (Math.abs(M) > total * 1000) {
+        const k = Math.floor(M / total) * total;
+        M -= k;
+        N -= k;
+      }
+      const l = M - c;
+      if (Math.abs(l) > 1e-5) re = l > 0 ? 1 : -1;
+      ne += (re - ne) * 0.08;
+      const u = Math.abs(l) / dt;
+      ring.push(u);
+      ring.shift();
+      const p = ring.reduce((a, b) => a + b) / ring.length;
+      if (p > L) L = p;
+      const slowing = p / (L + 0.001) < 0.7 && L > 0.5;
+      L *= 0.99;
+      if (u > 0.05) I = Math.max(I, Math.min(1, u * 0.1));
+      if (slowing || p < 0.2) I *= slowing ? 0.95 : 0.855;
+      te += (I - te) * 0.1;
+      // The peeking kid watches while the strip moves; eyes follow it.
+      const peek = peekRef.current;
+      if (peek) {
+        const watching = peek.hasAttribute("data-watching");
+        if (te > 0.12 && !watching) peek.setAttribute("data-watching", "");
+        else if (te < 0.04 && watching) peek.removeAttribute("data-watching");
+        peek.style.setProperty("--look", ne.toFixed(2));
+      }
+      const strength = motion ? DISTORTION * te * ne : 0;
+
+      const width = stage.clientWidth;
+      const unit = unitPx(width);
+      let nearest = Infinity;
+      let nearestIndex = 0;
+      for (let i = 0; i < n; i++) {
+        let a = -(offset[i] - mod(M, total));
+        a = mod(a + half, total) - half;
+        positions[i] = a;
+        if (Math.abs(a) < nearest) {
+          nearest = Math.abs(a);
+          nearestIndex = i;
+        }
+        const node = linkRefs.current[i];
+        if (node) {
+          node.style.transform = `translate(-50%,-50%) translateX(${(a * unit).toFixed(1)}px)`;
+          node.style.width = `${w[i] * unit}px`;
+          node.style.height = `${h[i] * unit}px`;
+          node.tabIndex = Math.abs(a * unit) < width / 2 ? 0 : -1;
+        }
+        // Without WebGL the flat cards stay and follow the motion.
+        const flat = flatRefs.current[i];
+        if (!glr && flat)
+          flat.style.left = `calc(50% + ${(a * unit).toFixed(1)}px)`;
+      }
+      if (nearestIndex !== activeIndex) {
+        activeIndex = nearestIndex;
+        api.current!.active = nearestIndex;
+        setActive(nearestIndex);
+      }
+      if (started)
+        glr?.render(
+          width,
+          stage.clientHeight,
+          positions,
+          strength,
+          dt,
+          half + MAX_H * ASPECT,
+        );
+    };
+
+    // Wheel.
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const v = Math.sign(d) * Math.min(Math.abs(d), 150);
+      kick(Math.abs(v) * 0.001);
+      N += v * WHEEL_SPEED;
+      F = true;
+      settle(150);
+    };
+
+    // Mouse drag (Framer listens for move and up on the window).
+    let dragging = false,
+      lastX = 0,
+      startX = 0,
+      lastDx = 0,
+      travelled = 0,
+      touch = false;
+    const indexAt = (clientX: number, clientY: number) => {
+      const r = stage.getBoundingClientRect();
+      const unit = unitPx(r.width);
+      const x = (clientX - r.left - r.width / 2) / unit;
+      const y = (clientY - r.top - r.height / 2) / unit;
+      for (let i = 0; i < n; i++) {
+        if (Math.abs(x - positions[i]) <= w[i] / 2 && Math.abs(y) <= h[i] / 2)
+          return i;
+      }
+      return null;
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      touch = e.pointerType === "touch";
+      dragging = true;
+      startX = lastX = e.clientX;
+      lastDx = 0;
+      travelled = 0;
+      P = 0;
+      if (!touch) stage.style.cursor = "grabbing";
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) {
+        if (e.pointerType === "touch") return;
+        const over = indexAt(e.clientX, e.clientY);
+        stage.style.cursor =
+          over !== null && over === activeIndex ? "pointer" : "grab";
+        return;
+      }
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      lastDx = dx;
+      travelled += Math.abs(dx);
+      kick(Math.abs(dx) * 0.02);
+      N -= dx * (touch ? 0.01 : DRAG_SPEED);
+      F = true;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      stage.style.cursor = "grab";
+      if (touch) {
+        const swipe = (lastX - startX) * 0.005;
+        if (Math.abs(swipe) > 0.5) {
+          P = -swipe * 0.1;
+          kick(Math.abs(swipe) * 0.45);
+          F = true;
+          settle(800);
+        } else settle(150);
+      } else if (travelled >= 10 && Math.abs(lastDx) > 2) {
+        P = -lastDx * 0.01;
+        kick(Math.abs(lastDx) * 0.005);
+        F = true;
+        settle(800);
+      }
+      if (travelled < 10) {
+        // A click: open the centred project, or bring another one to the centre.
+        const i = indexAt(e.clientX, e.clientY);
+        if (i !== null && i !== activeIndex) go(i);
+      }
+    };
+    // Links: only the centred one opens; a click on another one centres it.
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement).closest("a[data-index]");
+      if (!link) return;
+      const i = Number((link as HTMLElement).dataset.index);
+      if (travelled >= 10 || i !== activeIndex) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        nudge(-0.5);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        nudge(0.5);
+      }
+    };
+
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    stage.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    stage.addEventListener("click", onClick, true);
+    stage.addEventListener("keydown", onKey);
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
+      glr?.dispose();
+      delete stage.dataset.ready;
+      loader?.removeEventListener("animationend", onLoaderEnd);
+      api.current = null;
+      stage.removeEventListener("wheel", onWheel);
+      stage.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      stage.removeEventListener("click", onClick, true);
+      stage.removeEventListener("keydown", onKey);
+    };
+  }, [layout, projects]);
+
+  const step = (dir: 1 | -1) => {
+    const a = api.current;
+    if (a) a.go(mod(a.active + dir, projects.length));
+  };
+  const current = projects[active];
+
+  return (
+    <>
+      {/* The arrows end where the intro heading's longest line ends (measured above). */}
+      <div className={columnClass}>
+        <div
+          ref={rowRef}
+          className="flex max-w-[560px] items-center justify-between gap-4"
+        >
+          <h2
+            id={headingId}
+            className="font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px]"
+          >
+            Selected work{" "}
+            <span className="font-mono text-[14px] font-normal tracking-normal text-dim uppercase">
+              (drag or scroll)
+            </span>
+          </h2>
+          <div className="flex gap-2">
+            <ArrowButton
+              label="Previous project"
+              onClick={() => step(-1)}
+              flip
+            />
+            <ArrowButton label="Next project" onClick={() => step(1)} />
+          </div>
+        </div>
+      </div>
+
+      {/* The slider, with the Scroll down button floating over its lower edge. */}
+      <div className="relative">
+        <div
+          ref={stageRef}
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Selected work. Drag, scroll or use the arrow keys."
+          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-none select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
+          style={{
+            aspectRatio: `${FRAME_W} / ${VISIBLE_H}`,
+            // Both fades apply together (intersect multiplies them).
+            maskImage: `${edgeMask(EDGE_FADE)}, ${edgeMask(EDGE_FADE_2)}`,
+            maskComposite: "intersect",
+          }}
+        >
+          {/* Flat cards, in the HTML so the slider shows before any script runs.
+            The 3D version replaces them, in the same place, once it's ready. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 in-data-ready:invisible"
+          >
+            {projects.map((p, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- same file as the preload and the 3D texture
+              <img
+                key={p.slug}
+                ref={(el) => {
+                  flatRefs.current[i] = el;
+                }}
+                src={coverSrc(p)}
+                alt=""
+                draggable={false}
+                fetchPriority="high"
+                className="absolute top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
+                style={{
+                  left: `calc(50% + ${(layout.start[i] * UNIT_CQW).toFixed(3)}cqw)`,
+                  width: `${(layout.w[i] * UNIT_CQW).toFixed(3)}cqw`,
+                  height: `${(layout.h[i] * UNIT_CQW).toFixed(3)}cqw`,
+                }}
+              />
+            ))}
+          </div>
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 size-full"
+          />
+          {projects.map((p, i) => (
+            <Link
+              key={p.slug}
+              ref={(el) => {
+                linkRefs.current[i] = el;
+              }}
+              data-index={i}
+              href={`/work/${p.slug}`}
+              draggable={false}
+              aria-label={`${p.title}, case study`}
+              className="absolute top-1/2 left-1/2 block size-0 outline-offset-2"
+            />
+          ))}
+          <p aria-live="polite" aria-atomic="true" className="sr-only">
+            Slide {active + 1} of {projects.length}
+          </p>
+        </div>
+
+        {/* Outside the stage so the edge fade doesn't touch it; sits in the empty
+          band under the cards. The pair spans the text column, so the right
+          button ends where the footer text ends. */}
+        <div
+          className={`${columnClass} pointer-events-none absolute inset-x-0 -bottom-3 z-10 flex justify-between gap-3`}
+        >
+          {/* Styled like the "Selected work" heading, as a link. */}
+          <Link
+            href="/archive"
+            className="pointer-events-auto inline-flex h-11 items-center font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px] text-ink hover:text-dim"
+          >
+            See more of me
+          </Link>
+          {/* Handwritten "scroll down": revealed left to right at pen speed so
+              it reads as being written live, then held, faded and rewritten
+              (.handwrite in globals.css). */}
+          <a
+            href="#after-work"
+            aria-label={atBottom ? "Scroll up" : "Scroll down"}
+            onClick={(e) => {
+              e.preventDefault();
+              if (atBottom) window.scrollTo({ top: 0, behavior: "smooth" });
+              else
+                document
+                  .getElementById("after-work")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="pointer-events-auto -mb-1 inline-flex h-11 items-end gap-1 px-1 pb-1 text-ink hover:text-dim"
+          >
+            <Peeker ref={peekRef} />
+            {/* Keyed so the words write themselves afresh when they change. */}
+            <span
+              key={atBottom ? "up" : "down"}
+              aria-hidden="true"
+              className="handwrite font-script text-[24px] leading-none"
+            >
+              {atBottom ? "scroll up" : "scroll down"}
+            </span>
+          </a>
+        </div>
+      </div>
+
+      {/* Framer's overlay (title, ↗, counter) — placed under the slider so it stays visible. */}
+      <div className={`${columnClass} mt-3.5 flex items-center gap-4 text-ink`}>
+        <Link
+          href={`/work/${current.slug}`}
+          className="inline-flex items-center gap-1.5 text-base hover:text-dim"
+        >
+          {current.title}
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            className="opacity-70"
+          >
+            <path
+              d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+        <p className="text-sm opacity-70">
+          {pad(active + 1)} / {pad(projects.length)}
+        </p>
+      </div>
+    </>
+  );
+}
+
+function ArrowButton({
+  label,
+  onClick,
+  flip,
+}: {
+  label: string;
+  onClick: () => void;
+  flip?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="inline-flex size-11 items-center justify-center rounded-full border border-[#e2e1dc] bg-white text-ink hover:bg-[#f1f0ec]"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={flip ? "rotate-180" : undefined}
+      >
+        <path d="m6 3 5 5-5 5" />
+      </svg>
+    </button>
+  );
+}

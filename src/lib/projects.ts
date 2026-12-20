@@ -1,0 +1,115 @@
+import { bloom } from "./case-studies/bloom";
+
+/** A written case study: an intro, then chapters with an image, lead paragraphs and sub-sections. */
+export type Story = {
+  intro: string;
+  chapters: {
+    kicker: string;
+    title: string;
+    image?: { src: string; alt: string };
+    paragraphs: string[];
+    sections: { heading: string; paragraphs: string[] }[];
+  }[];
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  year: string;
+  role: string;
+  client: string;
+  cover?: { src: string; alt: string };
+  /** The written case study; without one the page shows the outline placeholders. */
+  story?: Story;
+  /** Relative slide height in the 3D slider (1–1.5, as in the Framer settings). */
+  size: number;
+};
+
+export const selectedWork: Project[] = [
+  {
+    slug: "filos",
+    title: "FILOS",
+    summary: "A neobank for pet people, with an AI that speaks as your pet",
+    year: "2025",
+    role: "Senior Designer",
+    client: "MadeKnowhere",
+    cover: { src: "/images/filos.webp", alt: "A black dog peeking over an iPhone showing the pink FILOS virtual card" },
+    size: 1.18,
+  },
+  {
+    slug: "settle",
+    title: "Settle",
+    summary: "Brand and product for housing newcomers to Canada",
+    year: "2025",
+    role: "Design Lead",
+    client: "OneStudios",
+    cover: { src: "/images/settle.jpg", alt: "Settle door hanger with the star mark" },
+    size: 1,
+  },
+  {
+    slug: "litnum",
+    title: "Litnum",
+    summary: "Identity and app for Canada ↔ Nigeria payments",
+    year: "2025",
+    role: "Design Lead",
+    client: "OneStudios",
+    cover: { src: "/images/litnum.webp", alt: "Litnum billboard: Connecting the world, one payment at a time" },
+    size: 1.5,
+  },
+  {
+    slug: "ferify",
+    title: "Ferify",
+    summary: "Fare estimates so commuters stop guessing",
+    year: "2025",
+    role: "Product Designer",
+    client: "Ferify",
+    cover: { src: "/images/ferify.jpg", alt: "Ferify home screen on an iPhone" },
+    size: 1.1,
+  },
+  {
+    slug: "carbon",
+    title: "Carbon Car Care",
+    summary: "Campaigns across 20+ branches in 4 countries",
+    year: "2025",
+    role: "Solo Designer",
+    client: "Carbon Car Care",
+    cover: { src: "/images/carbon-drive.webp", alt: "Carbon campaign: a silver and blue sports car with the line …power your drive!" },
+    size: 1.32,
+  },
+  {
+    slug: "bloom",
+    title: "Bloom",
+    summary: "Web3 product design",
+    year: "2022",
+    role: "Product Designer",
+    client: "Bloom",
+    cover: { src: "/images/bloom.webp", alt: "Bloom app on an iPhone: a Buy USDT order awaiting payment" },
+    story: bloom,
+    size: 1.2,
+  },
+];
+
+export const archive = [
+  { title: "CapStack", summary: "Brand and website for business valuation", year: "2026" },
+  { title: "Nayma", summary: "Fragrance and skincare identity", year: "2026" },
+  { title: "Zenyoga", summary: "Website design", year: "2024" },
+  { title: "Loanspot", summary: "App design", year: "2024" },
+];
+
+export const experience = [
+  { company: "MadeKnowhere", role: "Senior Designer", years: "2025 – Now" },
+  { company: "OneStudios", role: "Design Lead", years: "2025 – Now" },
+  { company: "Carbon Car Care", role: "Solo Designer", years: "2025" },
+  { company: "Bloom", role: "Product Designer", years: "2022" },
+];
+
+export const links = [
+  { label: "X", href: "#" },
+  { label: "LinkedIn", href: "#" },
+  { label: "Dribbble", href: "#" },
+  { label: "Behance", href: "#" },
+  { label: "Instagram", href: "#" },
+];
+
+export const email = "paulbassey255@gmail.com";

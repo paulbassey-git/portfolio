@@ -1,0 +1,365 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-geist-serif);
+  --font-script: var(--font-handwriting);
+  --font-heading: var(--font-geist-serif);
+  --color-paper: #fafaf8;
+  --color-ink: #111111;
+  --color-dim: #5f5f5b;
+  --color-line: #ecece8;
+  --color-chip: #e7e5df;
+  --color-color-1: hsl(var(--color-1));
+  --color-color-2: hsl(var(--color-2));
+  --color-color-3: hsl(var(--color-3));
+  --color-color-4: hsl(var(--color-4));
+  --color-color-5: hsl(var(--color-5));
+  --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
+  @keyframes rainbow {
+    0% {
+      background-position: 0%;
+    }
+    100% {
+      background-position: 200%;
+    }
+  }
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --color-1: 0 100% 63%;
+  --color-2: 270 100% 63%;
+  --color-3: 210 100% 63%;
+  --color-4: 195 100% 63%;
+  --color-5: 90 100% 63%;
+  --background: #fafaf8;
+  --foreground: #111111;
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rainbow,
+  .before\:animate-rainbow::before {
+    animation: none;
+  }
+}
+
+/*
+ * Soft load-in: every block fades in and rises 12px with the same ease-out.
+ * Blocks start one after another, top to bottom (--i is each block's place
+ * in that order), so the page settles in as one flowing motion.
+ */
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.appear {
+  animation: appear 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Waits for the loading screen on a full page load (see .loader below). */
+  animation-delay: calc(var(--intro-delay, 0s) + 0.15s + var(--i, 0) * 0.09s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .appear {
+    animation: none;
+  }
+}
+
+/* Loading screen: a counter rides the end of a hairline that sweeps across the
+   page, then the page appears. Timings sampled from the reference recording at
+   0.1s steps; pure CSS so it runs from the first paint, before any script. */
+@property --loader-n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --loader-w { syntax: "<length-percentage>"; inherits: true; initial-value: 0vw; }
+:root { --intro-delay: 2.3s; }
+html[data-loaded] { --intro-delay: 0s; }
+.loader {
+  animation: loader-done 2.3s step-end both;
+}
+.loader-track {
+  animation: loader-n 2.3s linear both, loader-w 2.3s linear both;
+}
+.loader-line {
+  width: var(--loader-w);
+  animation: loader-line 2.3s linear both;
+}
+.loader-num {
+  left: max(3vw, calc(var(--loader-w) + 0.6vw));
+  counter-reset: loader var(--loader-n);
+  animation: loader-num 2.3s linear both, loader-blur 2.3s linear both;
+}
+.loader-num::after { content: counter(loader); }
+@keyframes loader-done { 0% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes loader-n {
+  0.00% { --loader-n: 0; }
+  13.04% { --loader-n: 0; }
+  17.39% { --loader-n: 16; }
+  21.74% { --loader-n: 37; }
+  26.09% { --loader-n: 54; }
+  30.43% { --loader-n: 67; }
+  34.78% { --loader-n: 78; }
+  39.13% { --loader-n: 86; }
+  43.48% { --loader-n: 90; }
+  47.83% { --loader-n: 94; }
+  52.17% { --loader-n: 96; }
+  56.52% { --loader-n: 97; }
+  60.87% { --loader-n: 98; }
+  65.22% { --loader-n: 98; }
+  69.57% { --loader-n: 98; }
+  73.91% { --loader-n: 99; }
+  100.00% { --loader-n: 99; }
+}
+@keyframes loader-w {
+  0.00% { --loader-w: 0vw; }
+  17.39% { --loader-w: 0vw; }
+  17.39% { --loader-w: 0vw; }
+  21.74% { --loader-w: 2.5vw; }
+  26.09% { --loader-w: 4vw; }
+  30.43% { --loader-w: 5vw; }
+  34.78% { --loader-w: 7vw; }
+  39.13% { --loader-w: 10vw; }
+  43.48% { --loader-w: 13vw; }
+  47.83% { --loader-w: 19vw; }
+  52.17% { --loader-w: 25vw; }
+  56.52% { --loader-w: 33vw; }
+  60.87% { --loader-w: 50vw; }
+  65.22% { --loader-w: 75vw; }
+  69.57% { --loader-w: 95vw; }
+  73.91% { --loader-w: 100vw; }
+  100.00% { --loader-w: 100vw; }
+}
+@keyframes loader-num {
+  0.00% { opacity: 0; }
+  8.70% { opacity: 0.3; }
+  17.39% { opacity: 0.35; }
+  17.39% { opacity: 0.35; }
+  21.74% { opacity: 0.45; }
+  26.09% { opacity: 0.6; }
+  30.43% { opacity: 0.7; }
+  34.78% { opacity: 0.8; }
+  39.13% { opacity: 0.95; }
+  43.48% { opacity: 1; }
+  47.83% { opacity: 1; }
+  52.17% { opacity: 1; }
+  56.52% { opacity: 1; }
+  60.87% { opacity: 1; }
+  65.22% { opacity: 1; }
+  69.57% { opacity: 1; }
+  73.91% { opacity: 1; }
+  78.26% { opacity: 0.7; }
+  82.61% { opacity: 0.35; }
+  86.96% { opacity: 0; }
+  100.00% { opacity: 0; }
+}
+@keyframes loader-blur {
+  0.00% { filter: blur(0px); }
+  65.22% { filter: blur(0px); }
+  73.91% { filter: blur(2px); }
+  82.61% { filter: blur(3px); }
+  100.00% { filter: blur(3px); }
+}
+@keyframes loader-line {
+  0.00% { opacity: 1; }
+  78.26% { opacity: 1; }
+  86.96% { opacity: 0; }
+  100.00% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --intro-delay: 0s; }
+  .loader { display: none; }
+}
+
+/* Scroll down arrow: a gentle, repeating nudge downwards. */
+@keyframes nudge-down {
+  0%, 100% { translate: 0 -1px; }
+  50% { translate: 0 2.5px; }
+}
+.nudge-down { animation: nudge-down 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .nudge-down { animation: none; } }
+
+/* Handwritten "scroll down": a soft-edged mask, slanted to follow the
+   script, sweeps left to right like a pen writing the words (about 1.9s,
+   easing in and out the way a hand does), holds, fades, and writes again
+   on a 5.5s loop. */
+@property --pen {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+/* The handwriting font has one weight; a thin outline in the text colour
+   gives the pen line more body (also on the dots). */
+.handwrite {
+  -webkit-text-stroke: 0.7px currentColor;
+}
+.handwrite {
+  display: inline-block;
+  padding: 0.1em 0.15em 0.2em;
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--pen) - 4%), transparent var(--pen));
+  mask-image: linear-gradient(100deg, #000 calc(var(--pen) - 4%), transparent var(--pen));
+  animation: handwrite 5.5s infinite;
+}
+@keyframes handwrite {
+  0% { --pen: 0%; opacity: 1; animation-timing-function: cubic-bezier(0.35, 0.1, 0.55, 0.95); }
+  35% { --pen: 106%; opacity: 1; }
+  86% { --pen: 106%; opacity: 1; }
+  96%, 100% { --pen: 106%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .handwrite { animation: none; --pen: 106%; }
+}
+
+
+/* The peeking kid (src/components/peeker.tsx). Idle: every 7s the head pops
+   up over the ledge, glances left, then right, and ducks again. While the
+   slider moves the root gets [data-watching]: the head comes up, tips up a
+   little to look at the projects, and the eyes follow --look (-1…1, the
+   slider's direction). */
+.peek-head {
+  transform: translateY(34px);
+  animation: peek-pop 7s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.peek-eyes {
+  animation: peek-look 7s ease-in-out infinite;
+  transition: transform 0.2s ease-out;
+}
+@keyframes peek-pop {
+  0%, 10% { transform: translateY(34px); }
+  17%, 70% { transform: translateY(0); }
+  80%, 100% { transform: translateY(34px); }
+}
+@keyframes peek-look {
+  0%, 22% { transform: translate(0, 0); }
+  27%, 38% { transform: translate(-2.2px, 0.2px); }
+  44%, 55% { transform: translate(2.2px, 0.2px); }
+  61%, 100% { transform: translate(0, 0); }
+}
+.peek[data-watching] .peek-head {
+  animation: none;
+  transform: translateY(-2px) rotate(calc(var(--look, 0) * 4deg));
+  transform-origin: 60px 46px;
+}
+.peek[data-watching] .peek-eyes {
+  animation: none;
+  transform: translate(calc(var(--look, 0) * 2.2px), -0.9px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek-head, .peek-eyes { animation: none; transform: none; }
+}

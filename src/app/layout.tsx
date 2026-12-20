@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Nothing_You_Could_Do } from "next/font/google";
+import localFont from "next/font/local";
+import { Loader } from "@/components/loader";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+// Handwritten face for the "Scroll down" under the slider.
+const script = Nothing_You_Could_Do({
+  variable: "--font-handwriting",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const geistSerif = localFont({
+  src: "./fonts/GeistSerifVF.woff2",
+  variable: "--font-geist-serif",
+  weight: "100 900",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Paul Bassey — Brand and product designer",
+  description:
+    "Brand and product designer in Lagos. Design Lead at OneStudios, helping fintech and consumer teams go from idea to launch.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${geistSerif.variable} ${script.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-paper text-ink">
+        <Loader />
+        {children}
+      </body>
+    </html>
+  );
+}
