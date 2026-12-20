@@ -28,10 +28,22 @@ const geistSerif = localFont({
   display: "swap",
 });
 
+const title = "Paul Bassey — Brand and product designer";
+const description =
+  "Brand and product designer in Lagos. Design Lead at OneStudios, helping fintech and consumer teams go from idea to launch.";
+
 export const metadata: Metadata = {
-  title: "Paul Bassey — Brand and product designer",
-  description:
-    "Brand and product designer in Lagos. Design Lead at OneStudios, helping fintech and consumer teams go from idea to launch.",
+  // Share images need an absolute address: Vercel's production domain when
+  // deployed, localhost otherwise.
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000",
+  ),
+  title,
+  description,
+  openGraph: { title, description, type: "website", siteName: "Paul Bassey" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
