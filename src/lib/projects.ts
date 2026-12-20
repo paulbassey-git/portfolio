@@ -71,7 +71,7 @@ export const selectedWork: Project[] = [
     slug: "carbon",
     title: "Carbon Car Care",
     summary: "Campaigns across 20+ branches in 4 countries",
-    year: "2025",
+    year: "2025 – 2026",
     role: "Solo Designer",
     client: "Carbon Car Care",
     cover: { src: "/images/carbon-drive.webp", alt: "Carbon campaign: a silver and blue sports car with the line …power your drive!" },
@@ -81,7 +81,7 @@ export const selectedWork: Project[] = [
     slug: "bloom",
     title: "Bloom",
     summary: "Web3 product design",
-    year: "2022",
+    year: "2023 – 2024",
     role: "Product Designer",
     client: "Bloom",
     cover: { src: "/images/bloom.webp", alt: "Bloom app on an iPhone: a Buy USDT order awaiting payment" },
@@ -100,8 +100,8 @@ export const archive = [
 export const experience = [
   { company: "MadeKnowhere", role: "Senior Designer", years: "2025 – Now" },
   { company: "OneStudios", role: "Design Lead", years: "2025 – Now" },
-  { company: "Carbon Car Care", role: "Solo Designer", years: "2025" },
-  { company: "Bloom", role: "Product Designer", years: "2022" },
+  { company: "Carbon Car Care", role: "Solo Designer", years: "2025 – 2026" },
+  { company: "Bloom", role: "Product Designer", years: "2023 – 2024" },
 ];
 
 export const links = [

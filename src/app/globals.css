@@ -294,35 +294,11 @@ html[data-loaded] { --intro-delay: 0s; }
 .nudge-down { animation: nudge-down 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
 @media (prefers-reduced-motion: reduce) { .nudge-down { animation: none; } }
 
-/* Handwritten "scroll down": a soft-edged mask, slanted to follow the
-   script, sweeps left to right like a pen writing the words (about 1.9s,
-   easing in and out the way a hand does), holds, fades, and writes again
-   on a 5.5s loop. */
-@property --pen {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-/* The handwriting font has one weight; a thin outline in the text colour
-   gives the pen line more body (also on the dots). */
-.handwrite {
-  -webkit-text-stroke: 0.7px currentColor;
-}
+/* Handwritten "scroll down" (static). The font has one weight; a thin
+   outline in the text colour gives the pen line more body. */
 .handwrite {
   display: inline-block;
-  padding: 0.1em 0.15em 0.2em;
-  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--pen) - 4%), transparent var(--pen));
-  mask-image: linear-gradient(100deg, #000 calc(var(--pen) - 4%), transparent var(--pen));
-  animation: handwrite 5.5s infinite;
-}
-@keyframes handwrite {
-  0% { --pen: 0%; opacity: 1; animation-timing-function: cubic-bezier(0.35, 0.1, 0.55, 0.95); }
-  35% { --pen: 106%; opacity: 1; }
-  86% { --pen: 106%; opacity: 1; }
-  96%, 100% { --pen: 106%; opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .handwrite { animation: none; --pen: 106%; }
+  -webkit-text-stroke: 0.7px currentColor;
 }
 
 

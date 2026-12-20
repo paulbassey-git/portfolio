@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ProjectSlider } from "@/components/project-slider";
 import { RainbowLink, RainbowSecondaryLink } from "@/components/ui/rainbow-button";
-import { archive, email, experience, links, selectedWork } from "@/lib/projects";
+import { email, experience, links, selectedWork } from "@/lib/projects";
 
 const column = "mx-auto w-full max-w-[688px] px-6";
 
@@ -40,7 +40,14 @@ export default function Home() {
 
         <h1 data-arrows-align className="appear [--i:1] max-w-[560px] font-serif text-2xl leading-8 font-medium tracking-[-0.4px]">
           Brand and product designer. I lead design at OneStudios and help fintech and consumer
-          teams go from idea to launch.
+          teams go from idea to launch.{" "}
+          <Link
+            href="/about"
+            data-arrows-skip
+            className="font-mono text-[14px] font-normal tracking-normal whitespace-nowrap text-dim uppercase underline decoration-1 underline-offset-4 hover:text-ink"
+          >
+            More about me
+          </Link>
         </h1>
 
         <div className="appear [--i:2] flex flex-wrap items-center gap-4">
@@ -55,9 +62,6 @@ export default function Home() {
 
       <section aria-labelledby="selected-work" className="appear [--i:3] flex flex-col gap-3">
         <ProjectSlider projects={selectedWork} headingId="selected-work" columnClass={column} />
-        <Link href="/archive" className={`${column} text-sm text-dim hover:text-ink`}>
-          More work: {[...selectedWork, ...archive].map((p) => p.title).join(", ")} →
-        </Link>
       </section>
 
       <div id="after-work" className={`${column} flex scroll-mt-10 flex-col gap-14`}>
@@ -69,13 +73,13 @@ export default function Home() {
         </figure>
 
         <section aria-labelledby="experience" className="appear [--i:5] flex flex-col gap-1 text-sm">
-          <h2 id="experience" className="mb-2 text-[13px] font-medium text-dim">
+          <h2 id="experience" className="mb-2 font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px] text-ink">
             Experience
           </h2>
           {experience.map((job) => (
             <div key={job.company} className="flex justify-between gap-3">
               <span>
-                {job.company} <span className="text-dim">{job.role}</span>
+                {job.company} <span className="text-dim">({job.role})</span>
               </span>
               <span className="text-dim">{job.years}</span>
             </div>

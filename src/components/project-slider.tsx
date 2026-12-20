@@ -5,7 +5,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Project } from "@/lib/projects";
 
+import { cn } from "@/lib/utils";
+
 import { Peeker } from "./peeker";
+import { rainbowSecondaryClasses } from "./ui/rainbow-button";
 import { FRAME_W, SliderGL, VISIBLE_H, unitPx } from "./slider-gl";
 
 /**
@@ -31,7 +34,6 @@ const DRAG_SPEED = (20 / 100) * 0.05;
 // Framer's height hash: golden-ratio sequence per slide index.
 const hash = (i: number) => ((i * 0x9e3779b1) >>> 0) / 4294967296;
 const mod = (a: number, b: number) => ((a % b) + b) % b;
-const pad = (n: number) => String(n).padStart(2, "0");
 // Intro: the strip starts this far (world units) to the side and glides in.
 const INTRO_DISTANCE = 0.9;
 // Earliest the glide may start (ms after mount), so it overlaps the fade-in.
@@ -72,6 +74,9 @@ export function ProjectSlider({
     const measure = () => {
       const range = document.createRange();
       range.selectNodeContents(target);
+      // Labels tacked onto the heading don't count as its text.
+      const skip = target.querySelector("[data-arrows-skip]");
+      if (skip) range.setEndBefore(skip);
       const right = Math.max(
         ...[...range.getClientRects()].map((r) => r.right),
       );
@@ -433,7 +438,6 @@ export function ProjectSlider({
     const a = api.current;
     if (a) a.go(mod(a.active + dir, projects.length));
   };
-  const current = projects[active];
 
   return (
     <>
@@ -534,16 +538,12 @@ export function ProjectSlider({
         <div
           className={`${columnClass} pointer-events-none absolute inset-x-0 -bottom-3 z-10 flex justify-between gap-3`}
         >
-          {/* Styled like the "Selected work" heading, as a link. */}
-          <Link
-            href="/archive"
-            className="pointer-events-auto inline-flex h-11 items-center font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px] text-ink hover:text-dim"
-          >
-            See more of me
+          {/* The secondary rainbow button, as on "Download résumé". */}
+          <Link href="/archive" className={cn(rainbowSecondaryClasses, "pointer-events-auto rounded-full px-[18px]")}>
+            <span className="relative z-10 inline-flex items-center">See all selected works</span>
           </Link>
-          {/* Handwritten "scroll down": revealed left to right at pen speed so
-              it reads as being written live, then held, faded and rewritten
-              (.handwrite in globals.css). */}
+          {/* The peeking kid and the handwritten "scroll down" (static),
+              lifted so its baseline matches the button text opposite. */}
           <a
             href="#after-work"
             aria-label={atBottom ? "Scroll up" : "Scroll down"}
@@ -555,7 +555,7 @@ export function ProjectSlider({
                   .getElementById("after-work")
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="pointer-events-auto -mb-1 inline-flex h-11 items-end gap-1 px-1 pb-1 text-ink hover:text-dim"
+            className="pointer-events-auto -mb-1 inline-flex h-11 -translate-y-[12.5px] items-end gap-1 px-1 pb-1 text-ink hover:text-dim"
           >
             <Peeker ref={peekRef} />
             {/* Keyed so the words write themselves afresh when they change. */}
@@ -570,34 +570,6 @@ export function ProjectSlider({
         </div>
       </div>
 
-      {/* Framer's overlay (title, ↗, counter) — placed under the slider so it stays visible. */}
-      <div className={`${columnClass} mt-3.5 flex items-center gap-4 text-ink`}>
-        <Link
-          href={`/work/${current.slug}`}
-          className="inline-flex items-center gap-1.5 text-base hover:text-dim"
-        >
-          {current.title}
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-            className="opacity-70"
-          >
-            <path
-              d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
-        <p className="text-sm opacity-70">
-          {pad(active + 1)} / {pad(projects.length)}
-        </p>
-      </div>
     </>
   );
 }

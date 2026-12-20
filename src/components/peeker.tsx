@@ -65,7 +65,7 @@ export function Peeker({ ref }: { ref?: React.Ref<SVGSVGElement> }) {
       width="110"
       height="46"
       aria-hidden="true"
-      className="peek overflow-visible"
+      className="peek translate-y-[1.5px] overflow-visible"
     >
       <defs>
         <clipPath id="peek-ledge">
