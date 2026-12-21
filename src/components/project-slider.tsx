@@ -38,6 +38,11 @@ const mod = (a: number, b: number) => ((a % b) + b) % b;
 const INTRO_DISTANCE = 0.9;
 // Earliest the glide may start (ms after mount), so it overlaps the fade-in.
 const INTRO_DELAY = 250;
+// Left alone, the strip drifts slowly right to left: one project about every
+// IDLE_SECONDS_PER_PROJECT seconds, starting IDLE_AFTER_MS after the last
+// touch, scroll, drag or key, and pausing while the pointer is over it.
+const IDLE_AFTER_MS = 2500;
+const IDLE_SECONDS_PER_PROJECT = 7;
 // World units → CSS: px per unit is this many cqw of the stage width.
 const UNIT_CQW = 24.353;
 // Framer fades the slider's outer 117px of 1028px into the page.
@@ -192,8 +197,14 @@ export function ProjectSlider({
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => (F = false), ms);
     };
+    // When the visitor last did something with the slider, and whether a
+    // pointer is resting on it or holding it: the idle drift waits for both.
+    let lastInput = 0,
+      hovering = false,
+      held = false;
     const kick = (x: number) => {
       I = Math.min(1, I + x);
+      lastInput = performance.now();
     };
     // Start where the flat cards were painted, then glide to the first
     // project with a cover once every 3D cover is ready (all at once).
@@ -248,6 +259,15 @@ export function ProjectSlider({
         // Swap the flat cards for the 3D ones; both sit in the same place.
         if (glr) stage.dataset.ready = "";
       }
+      if (
+        started &&
+        motion &&
+        !F &&
+        !hovering &&
+        !held &&
+        time - Math.max(lastInput, earliest) > IDLE_AFTER_MS
+      )
+        N -= (total / n / IDLE_SECONDS_PER_PROJECT) * dt;
       if (started) M += (N - M) * SMOOTHING;
       if (Math.abs(M) > total * 1000) {
         const k = Math.floor(M / total) * total;
@@ -347,8 +367,16 @@ export function ProjectSlider({
       }
       return null;
     };
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovering = true;
+    };
+    const onLeave = () => {
+      hovering = false;
+    };
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      held = true;
+      lastInput = performance.now();
       touch = e.pointerType === "touch";
       dragging = true;
       startX = lastX = e.clientX;
@@ -376,11 +404,15 @@ export function ProjectSlider({
     // A vertical swipe on a phone: the browser scrolls the page instead and
     // cancels the pointer, so drop the drag and let the strip settle.
     const onCancel = () => {
+      held = false;
+      lastInput = performance.now();
       if (!dragging) return;
       dragging = false;
       settle(150);
     };
     const onUp = (e: PointerEvent) => {
+      if (held) lastInput = performance.now();
+      held = false;
       if (!dragging) return;
       dragging = false;
       stage.style.cursor = "grab";
@@ -426,6 +458,8 @@ export function ProjectSlider({
 
     stage.addEventListener("wheel", onWheel, { passive: false });
     stage.addEventListener("pointerdown", onDown);
+    stage.addEventListener("pointerenter", onEnter);
+    stage.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
@@ -442,6 +476,8 @@ export function ProjectSlider({
       api.current = null;
       stage.removeEventListener("wheel", onWheel);
       stage.removeEventListener("pointerdown", onDown);
+      stage.removeEventListener("pointerenter", onEnter);
+      stage.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
@@ -556,8 +592,16 @@ export function ProjectSlider({
           className={`${columnClass} pointer-events-none relative z-20 mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:absolute sm:inset-x-0 sm:-bottom-3 sm:mt-0 sm:flex-nowrap sm:items-stretch`}
         >
           {/* The secondary rainbow button, as on "Download résumé". */}
-          <Link href="/archive" className={cn(rainbowSecondaryClasses, "pointer-events-auto shrink-0 rounded-full px-[18px] whitespace-nowrap")}>
-            <span className="relative z-10 inline-flex items-center">See all selected works</span>
+          <Link
+            href="/archive"
+            className={cn(
+              rainbowSecondaryClasses,
+              "pointer-events-auto shrink-0 rounded-full px-[18px] whitespace-nowrap",
+            )}
+          >
+            <span className="relative z-10 inline-flex items-center">
+              See all selected works
+            </span>
           </Link>
           {/* The peeking kid and the handwritten "scroll down" (static),
               lifted so its baseline matches the button text opposite. */}
@@ -586,7 +630,6 @@ export function ProjectSlider({
           </a>
         </div>
       </div>
-
     </>
   );
 }
