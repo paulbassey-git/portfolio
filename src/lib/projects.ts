@@ -34,7 +34,10 @@ export const selectedWork: Project[] = [
     year: "2025",
     role: "Senior Designer",
     client: "MadeKnowhere",
-    cover: { src: "/images/filos.webp", alt: "A black dog peeking over an iPhone showing the pink FILOS virtual card" },
+    cover: {
+      src: "/images/filos.webp",
+      alt: "A black dog peeking over an iPhone showing the pink FILOS virtual card",
+    },
     size: 1.18,
   },
   {
@@ -44,7 +47,10 @@ export const selectedWork: Project[] = [
     year: "2025",
     role: "Design Lead",
     client: "OneStudios",
-    cover: { src: "/images/settle.jpg", alt: "Settle door hanger with the star mark" },
+    cover: {
+      src: "/images/settle.jpg",
+      alt: "Settle door hanger with the star mark",
+    },
     size: 1,
   },
   {
@@ -54,7 +60,10 @@ export const selectedWork: Project[] = [
     year: "2025",
     role: "Design Lead",
     client: "OneStudios",
-    cover: { src: "/images/litnum.webp", alt: "Litnum billboard: Connecting the world, one payment at a time" },
+    cover: {
+      src: "/images/litnum.webp",
+      alt: "Litnum billboard: Connecting the world, one payment at a time",
+    },
     size: 1.5,
   },
   {
@@ -64,7 +73,10 @@ export const selectedWork: Project[] = [
     year: "2025",
     role: "Product Designer",
     client: "Ferify",
-    cover: { src: "/images/ferify.jpg", alt: "Ferify home screen on an iPhone" },
+    cover: {
+      src: "/images/ferify.jpg",
+      alt: "Ferify home screen on an iPhone",
+    },
     size: 1.1,
   },
   {
@@ -74,7 +86,10 @@ export const selectedWork: Project[] = [
     year: "2025 – 2026",
     role: "Solo Designer",
     client: "Carbon Car Care",
-    cover: { src: "/images/carbon-drive.webp", alt: "Carbon campaign: a silver and blue sports car with the line …power your drive!" },
+    cover: {
+      src: "/images/carbon-drive.webp",
+      alt: "Carbon campaign: a silver and blue sports car with the line …power your drive!",
+    },
     size: 1.32,
   },
   {
@@ -84,14 +99,21 @@ export const selectedWork: Project[] = [
     year: "2023 – 2024",
     role: "Product Designer",
     client: "Bloom",
-    cover: { src: "/images/bloom.webp", alt: "Bloom app on an iPhone: a Buy USDT order awaiting payment" },
+    cover: {
+      src: "/images/bloom.webp",
+      alt: "Bloom app on an iPhone: a Buy USDT order awaiting payment",
+    },
     story: bloom,
     size: 1.2,
   },
 ];
 
 export const archive = [
-  { title: "CapStack", summary: "Brand and website for business valuation", year: "2026" },
+  {
+    title: "CapStack",
+    summary: "Brand and website for business valuation",
+    year: "2026",
+  },
   { title: "Nayma", summary: "Fragrance and skincare identity", year: "2026" },
   { title: "Zenyoga", summary: "Website design", year: "2024" },
   { title: "Loanspot", summary: "App design", year: "2024" },
@@ -105,11 +127,14 @@ export const experience = [
 ];
 
 export const links = [
-  { label: "X", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Dribbble", href: "#" },
-  { label: "Behance", href: "#" },
-  { label: "Instagram", href: "#" },
+  { label: "X", href: "https://x.com/boydesignrr" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/paul-bassey-a596b6156/",
+  },
+  { label: "Dribbble", href: "https://dribbble.com/Paulbassey" },
+  { label: "Behance", href: "https://www.behance.net/paulbassey" },
+  { label: "Instagram", href: "https://www.instagram.com/billionaire.desgnr/" },
 ];
 
 export const email = "paulbassey255@gmail.com";

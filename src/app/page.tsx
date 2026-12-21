@@ -119,6 +119,10 @@ export default function Home() {
                 key={l.label}
                 href={l.href}
                 aria-label={l.label}
+                {...(l.href.startsWith("http") && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
                 title={l.label}
                 className="inline-flex text-ink hover:text-dim"
               >

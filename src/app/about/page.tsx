@@ -62,6 +62,10 @@ export default function About() {
           polished products. You can find me on{" "}
           <a
             href={x}
+            {...(x.startsWith("http") && {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })}
             className="text-ink underline underline-offset-4 hover:text-dim"
           >
             X
@@ -69,6 +73,10 @@ export default function About() {
           and{" "}
           <a
             href={instagram}
+            {...(instagram.startsWith("http") && {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })}
             className="text-ink underline underline-offset-4 hover:text-dim"
           >
             Instagram
@@ -130,6 +138,10 @@ export default function About() {
               key={l.label}
               href={l.href}
               aria-label={l.label}
+              {...(l.href.startsWith("http") && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
               title={l.label}
               className="inline-flex text-ink hover:text-dim"
             >
