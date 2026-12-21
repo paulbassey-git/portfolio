@@ -469,6 +469,81 @@ html[data-loaded] {
   -webkit-text-stroke: 0.7px currentColor;
 }
 
+/* Rainbow buttons (src/components/ui/rainbow-button.tsx): each one gets its
+   own order of the five colours and its own timing, so no two glows move
+   alike. Dark (primary) buttons run left to right; white ones run the other
+   way. */
+.rb {
+  --rb-1: hsl(var(--color-1));
+  --rb-2: hsl(var(--color-5));
+  --rb-3: hsl(var(--color-3));
+  --rb-4: hsl(var(--color-4));
+  --rb-5: hsl(var(--color-2));
+}
+/* home: Download résumé */
+.rb.glow-b {
+  --rb-1: hsl(var(--color-2));
+  --rb-2: hsl(var(--color-4));
+  --rb-3: hsl(var(--color-3));
+  --rb-4: hsl(var(--color-5));
+  --rb-5: hsl(var(--color-1));
+}
+/* home: See all selected works */
+.rb.glow-c {
+  --rb-1: hsl(var(--color-3));
+  --rb-2: hsl(var(--color-1));
+  --rb-3: hsl(var(--color-5));
+  --rb-4: hsl(var(--color-2));
+  --rb-5: hsl(var(--color-4));
+}
+/* about: Book a call */
+.rb.glow-d {
+  --rb-1: hsl(var(--color-4));
+  --rb-2: hsl(var(--color-1));
+  --rb-3: hsl(var(--color-2));
+  --rb-4: hsl(var(--color-5));
+  --rb-5: hsl(var(--color-3));
+}
+/* about: Download résumé */
+.rb.glow-e {
+  --rb-1: hsl(var(--color-5));
+  --rb-2: hsl(var(--color-3));
+  --rb-3: hsl(var(--color-1));
+  --rb-4: hsl(var(--color-2));
+  --rb-5: hsl(var(--color-4));
+}
+/* case studies: Book a call */
+.rb.glow-f {
+  --rb-1: hsl(var(--color-2));
+  --rb-2: hsl(var(--color-1));
+  --rb-3: hsl(var(--color-4));
+  --rb-4: hsl(var(--color-3));
+  --rb-5: hsl(var(--color-5));
+}
+.glow-b,
+.glow-b::before {
+  animation-direction: reverse;
+  animation-delay: -0.7s;
+}
+.glow-c,
+.glow-c::before {
+  animation-direction: reverse;
+  animation-delay: -1.3s;
+}
+.glow-d,
+.glow-d::before {
+  animation-delay: -0.5s;
+}
+.glow-e,
+.glow-e::before {
+  animation-direction: reverse;
+  animation-delay: -1.1s;
+}
+.glow-f,
+.glow-f::before {
+  animation-delay: -0.9s;
+}
+
 /* Touch screens: give the small text links (footer, back link) a thumb-sized
    tap area. The padding and the matching negative margin cancel out, so the
    layout doesn't move. */

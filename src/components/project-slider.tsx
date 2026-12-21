@@ -492,7 +492,7 @@ export function ProjectSlider({
         >
           <h2
             id={headingId}
-            className="font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px]"
+            className="font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px] max-sm:text-[15px] max-sm:tracking-[-0.1px]"
           >
             Selected work{" "}
             <span className="font-mono text-[14px] font-normal tracking-normal text-dim uppercase">
@@ -519,7 +519,7 @@ export function ProjectSlider({
           role="region"
           aria-roledescription="carousel"
           aria-label="Selected work. Drag, scroll or use the arrow keys."
-          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y max-sm:left-1/2 max-sm:my-6 max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
+          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y max-sm:left-1/2 max-sm:mt-[-76px] max-sm:mb-6 max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
           style={{
             aspectRatio: `${FRAME_W} / ${VISIBLE_H}`,
             // Both fades apply together (intersect multiplies them).
@@ -587,14 +587,14 @@ export function ProjectSlider({
             href="/archive"
             className={cn(
               rainbowSecondaryClasses,
-              "pointer-events-auto shrink-0 rounded-full px-[18px] whitespace-nowrap",
+              "glow-c pointer-events-auto shrink-0 rounded-full px-[18px] whitespace-nowrap",
             )}
           >
             <span className="relative z-10 inline-flex items-center">
               See all selected works
             </span>
           </Link>
-          {/* The lounging reader and the handwritten "scroll down" (static),
+          {/* Hidden on phones. The lounging reader and the handwritten "scroll down" (static),
               lifted so its baseline matches the button text opposite. */}
           <a
             href="#after-work"
@@ -607,7 +607,7 @@ export function ProjectSlider({
                   .getElementById("after-work")
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="pointer-events-auto -mb-1 ml-auto inline-flex h-11 shrink-0 items-end gap-1 px-1 pb-1 whitespace-nowrap text-ink hover:text-dim sm:-translate-y-[12.5px]"
+            className="pointer-events-auto -mb-1 ml-auto inline-flex max-sm:hidden h-11 shrink-0 items-end gap-1 px-1 pb-1 whitespace-nowrap text-ink hover:text-dim sm:-translate-y-[12.5px]"
           >
             <Lounger />
             {/* Keyed so the words write themselves afresh when they change. */}

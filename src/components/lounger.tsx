@@ -200,7 +200,15 @@ export function Lounger() {
       Math.sin(t / 240 + seed[2]) * 2.4,
     ];
 
+    // Phones don't show the scene (it's hidden with "scroll down"), so the
+    // clock simply stands still there.
+    const phone = window.matchMedia("(max-width: 639px)");
     const frame = (now: number) => {
+      if (phone.matches) {
+        last = 0;
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = last ? clamp(now - last, 1, 50) : 16;
       last = now;
       clock += dt;

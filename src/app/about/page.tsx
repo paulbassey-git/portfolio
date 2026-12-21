@@ -115,14 +115,14 @@ export default function About() {
       <div className="flex flex-wrap items-center gap-4">
         <RainbowLink
           href={`mailto:${email}?subject=Let%E2%80%99s%20talk`}
-          className="rounded-full px-[18px]"
+          className="glow-d rounded-full px-[18px]"
         >
           Book a call
         </RainbowLink>
         <RainbowSecondaryLink
           href="/paul-bassey-resume.pdf"
           download
-          className="rounded-full px-[18px]"
+          className="glow-e rounded-full px-[18px]"
         >
           Download résumé
         </RainbowSecondaryLink>

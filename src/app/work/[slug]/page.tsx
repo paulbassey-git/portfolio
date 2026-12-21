@@ -11,7 +11,9 @@ export function generateStaticParams() {
   return selectedWork.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  props: PageProps<"/work/[slug]">,
+): Promise<Metadata> {
   const { slug } = await props.params;
   const project = selectedWork.find((p) => p.slug === slug);
   return { title: project ? `${project.title} — Paul Bassey` : "Paul Bassey" };
@@ -33,7 +35,11 @@ export default function CaseStudy(props: PageProps<"/work/[slug]">) {
   );
 }
 
-async function CaseStudyBody({ params }: { params: Promise<{ slug: string }> }) {
+async function CaseStudyBody({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const index = selectedWork.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
@@ -43,13 +49,22 @@ async function CaseStudyBody({ params }: { params: Promise<{ slug: string }> }) 
   return (
     <>
       <header className="flex flex-col gap-4">
-        <h1 className="font-serif text-4xl leading-tight font-medium tracking-[-0.6px]">{project.title}</h1>
+        <h1 className="font-serif text-4xl leading-tight font-medium tracking-[-0.6px]">
+          {project.title}
+        </h1>
         <p className="text-lg leading-7 text-dim">{project.summary}</p>
       </header>
 
       {project.cover ? (
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-chip">
-          <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(max-width: 688px) 100vw, 640px" className="object-cover" priority />
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            fill
+            sizes="(max-width: 688px) 100vw, 640px"
+            className="object-cover"
+            priority
+          />
         </div>
       ) : (
         <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-chip text-sm text-dim">
@@ -79,17 +94,27 @@ async function CaseStudyBody({ params }: { params: Promise<{ slug: string }> }) 
             <article key={c.title} className="flex flex-col gap-8">
               {c.image && (
                 <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-chip">
-                  <Image src={c.image.src} alt={c.image.alt} fill sizes="(max-width: 688px) 100vw, 640px" className="object-cover" />
+                  <Image
+                    src={c.image.src}
+                    alt={c.image.alt}
+                    fill
+                    sizes="(max-width: 688px) 100vw, 640px"
+                    className="object-cover"
+                  />
                 </div>
               )}
               <header className="flex flex-col gap-2">
                 <p className="text-sm text-dim">{c.kicker}</p>
-                <h2 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">{c.title}</h2>
+                <h2 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">
+                  {c.title}
+                </h2>
               </header>
               <Paragraphs items={c.paragraphs} />
               {c.sections.map((s) => (
                 <section key={s.heading} className="flex flex-col gap-3">
-                  <h3 className="font-serif text-xl leading-7 font-medium">{s.heading}</h3>
+                  <h3 className="font-serif text-xl leading-7 font-medium">
+                    {s.heading}
+                  </h3>
                   <Paragraphs items={s.paragraphs} />
                 </section>
               ))}
@@ -98,22 +123,36 @@ async function CaseStudyBody({ params }: { params: Promise<{ slug: string }> }) 
         </>
       ) : (
         <>
-          <Section title="The problem">[What was broken, for whom, and why it mattered.]</Section>
-          <Section title="[Decision 1, written as a story headline]">[What you chose, what you didn’t, and why.]</Section>
+          <Section title="The problem">
+            [What was broken, for whom, and why it mattered.]
+          </Section>
+          <Section title="[Decision 1, written as a story headline]">
+            [What you chose, what you didn’t, and why.]
+          </Section>
           <Section title="[Decision 2]">[…]</Section>
           <Section title="[Decision 3]">[…]</Section>
-          <Section title="Results">[Launch status and numbers, plus a client quote.]</Section>
+          <Section title="Results">
+            [Launch status and numbers, plus a client quote.]
+          </Section>
         </>
       )}
 
       <div className="flex flex-col items-start gap-4 border-t border-line pt-10">
-        <p className="font-serif text-2xl leading-8">Building something like this? Let’s talk.</p>
-        <RainbowLink href={`mailto:${email}`} className="rounded-full px-[18px]">
+        <p className="font-serif text-2xl leading-8">
+          Building something like this? Let’s talk.
+        </p>
+        <RainbowLink
+          href={`mailto:${email}`}
+          className="glow-f rounded-full px-[18px]"
+        >
           Book a call
         </RainbowLink>
       </div>
 
-      <Link href={`/work/${next.slug}`} className="flex justify-between gap-4 border-t border-line pt-6 text-sm hover:text-dim">
+      <Link
+        href={`/work/${next.slug}`}
+        className="flex justify-between gap-4 border-t border-line pt-6 text-sm hover:text-dim"
+      >
         <span className="text-dim">Next project</span>
         <span>{next.title} →</span>
       </Link>
@@ -131,7 +170,13 @@ function Paragraphs({ items }: { items: string[] }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="font-serif text-xl leading-7 font-medium">{title}</h2>

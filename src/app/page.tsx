@@ -67,7 +67,7 @@ export default function Home() {
           <RainbowSecondaryLink
             href="/paul-bassey-resume.pdf"
             download
-            className="rounded-full px-[18px]"
+            className="glow-b rounded-full px-[18px]"
           >
             Download résumé
           </RainbowSecondaryLink>
