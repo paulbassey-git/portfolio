@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Nothing_You_Could_Do } from "next/font/google";
 import localFont from "next/font/local";
 import { Loader } from "@/components/loader";
-import { Snow } from "@/components/snow";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -59,7 +58,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <Loader />
         {children}
-        <Snow />
       </body>
     </html>
   );

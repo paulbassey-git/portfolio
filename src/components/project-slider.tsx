@@ -7,7 +7,7 @@ import type { Project } from "@/lib/projects";
 
 import { cn } from "@/lib/utils";
 
-import { Peeker } from "./peeker";
+import { Lounger } from "./lounger";
 import { rainbowSecondaryClasses } from "./ui/rainbow-button";
 import { FRAME_W, SliderGL, VISIBLE_H, unitPx } from "./slider-gl";
 
@@ -38,7 +38,7 @@ const mod = (a: number, b: number) => ((a % b) + b) % b;
 const INTRO_DISTANCE = 0.9;
 // Earliest the glide may start (ms after mount), so it overlaps the fade-in.
 const INTRO_DELAY = 250;
-// Left alone, the strip drifts slowly right to left: one project about every
+// Left alone, the strip drifts slowly left to right: one project about every
 // IDLE_SECONDS_PER_PROJECT seconds, starting IDLE_AFTER_MS after the last
 // touch, scroll, drag or key, and pausing while the pointer is over it.
 const IDLE_AFTER_MS = 2500;
@@ -104,7 +104,6 @@ export function ProjectSlider({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const flatRefs = useRef<(HTMLImageElement | null)[]>([]);
-  const peekRef = useRef<SVGSVGElement>(null);
   const api = useRef<{ go: (i: number) => void; active: number } | null>(null);
   // At the bottom of the page the handwritten "scroll down" turns into
   // "scroll up" and takes the reader back to the top.
@@ -267,7 +266,7 @@ export function ProjectSlider({
         !held &&
         time - Math.max(lastInput, earliest) > IDLE_AFTER_MS
       )
-        N -= (total / n / IDLE_SECONDS_PER_PROJECT) * dt;
+        N += (total / n / IDLE_SECONDS_PER_PROJECT) * dt;
       if (started) M += (N - M) * SMOOTHING;
       if (Math.abs(M) > total * 1000) {
         const k = Math.floor(M / total) * total;
@@ -287,14 +286,6 @@ export function ProjectSlider({
       if (u > 0.05) I = Math.max(I, Math.min(1, u * 0.1));
       if (slowing || p < 0.2) I *= slowing ? 0.95 : 0.855;
       te += (I - te) * 0.1;
-      // The peeking kid watches while the strip moves; eyes follow it.
-      const peek = peekRef.current;
-      if (peek) {
-        const watching = peek.hasAttribute("data-watching");
-        if (te > 0.12 && !watching) peek.setAttribute("data-watching", "");
-        else if (te < 0.04 && watching) peek.removeAttribute("data-watching");
-        peek.style.setProperty("--look", ne.toFixed(2));
-      }
       const strength = motion ? DISTORTION * te * ne : 0;
 
       const width = stage.clientWidth;
@@ -603,7 +594,7 @@ export function ProjectSlider({
               See all selected works
             </span>
           </Link>
-          {/* The peeking kid and the handwritten "scroll down" (static),
+          {/* The lounging reader and the handwritten "scroll down" (static),
               lifted so its baseline matches the button text opposite. */}
           <a
             href="#after-work"
@@ -618,7 +609,7 @@ export function ProjectSlider({
             }}
             className="pointer-events-auto -mb-1 ml-auto inline-flex h-11 shrink-0 items-end gap-1 px-1 pb-1 whitespace-nowrap text-ink hover:text-dim sm:-translate-y-[12.5px]"
           >
-            <Peeker ref={peekRef} />
+            <Lounger />
             {/* Keyed so the words write themselves afresh when they change. */}
             <span
               key={atBottom ? "up" : "down"}

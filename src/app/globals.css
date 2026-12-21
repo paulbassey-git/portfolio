@@ -186,15 +186,29 @@
 /* Loading screen: a counter rides the end of a hairline that sweeps across the
    page, then the page appears. Timings sampled from the reference recording at
    0.1s steps; pure CSS so it runs from the first paint, before any script. */
-@property --loader-n { syntax: "<integer>"; inherits: true; initial-value: 0; }
-@property --loader-w { syntax: "<length-percentage>"; inherits: true; initial-value: 0vw; }
-:root { --intro-delay: 2.3s; }
-html[data-loaded] { --intro-delay: 0s; }
+@property --loader-n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --loader-w {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0vw;
+}
+:root {
+  --intro-delay: 2.3s;
+}
+html[data-loaded] {
+  --intro-delay: 0s;
+}
 .loader {
   animation: loader-done 2.3s step-end both;
 }
 .loader-track {
-  animation: loader-n 2.3s linear both, loader-w 2.3s linear both;
+  animation:
+    loader-n 2.3s linear both,
+    loader-w 2.3s linear both;
 }
 .loader-line {
   width: var(--loader-w);
@@ -203,141 +217,256 @@ html[data-loaded] { --intro-delay: 0s; }
 .loader-num {
   left: max(3vw, calc(var(--loader-w) + 0.6vw));
   counter-reset: loader var(--loader-n);
-  animation: loader-num 2.3s linear both, loader-blur 2.3s linear both;
+  animation:
+    loader-num 2.3s linear both,
+    loader-blur 2.3s linear both;
 }
-.loader-num::after { content: counter(loader); }
-@keyframes loader-done { 0% { visibility: visible; } 100% { visibility: hidden; } }
+.loader-num::after {
+  content: counter(loader);
+}
+@keyframes loader-done {
+  0% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
 @keyframes loader-n {
-  0.00% { --loader-n: 0; }
-  13.04% { --loader-n: 0; }
-  17.39% { --loader-n: 16; }
-  21.74% { --loader-n: 37; }
-  26.09% { --loader-n: 54; }
-  30.43% { --loader-n: 67; }
-  34.78% { --loader-n: 78; }
-  39.13% { --loader-n: 86; }
-  43.48% { --loader-n: 90; }
-  47.83% { --loader-n: 94; }
-  52.17% { --loader-n: 96; }
-  56.52% { --loader-n: 97; }
-  60.87% { --loader-n: 98; }
-  65.22% { --loader-n: 98; }
-  69.57% { --loader-n: 98; }
-  73.91% { --loader-n: 99; }
-  100.00% { --loader-n: 99; }
+  0.00% {
+    --loader-n: 0;
+  }
+  13.04% {
+    --loader-n: 0;
+  }
+  17.39% {
+    --loader-n: 16;
+  }
+  21.74% {
+    --loader-n: 37;
+  }
+  26.09% {
+    --loader-n: 54;
+  }
+  30.43% {
+    --loader-n: 67;
+  }
+  34.78% {
+    --loader-n: 78;
+  }
+  39.13% {
+    --loader-n: 86;
+  }
+  43.48% {
+    --loader-n: 90;
+  }
+  47.83% {
+    --loader-n: 94;
+  }
+  52.17% {
+    --loader-n: 96;
+  }
+  56.52% {
+    --loader-n: 97;
+  }
+  60.87% {
+    --loader-n: 98;
+  }
+  65.22% {
+    --loader-n: 98;
+  }
+  69.57% {
+    --loader-n: 98;
+  }
+  73.91% {
+    --loader-n: 99;
+  }
+  100.00% {
+    --loader-n: 99;
+  }
 }
 @keyframes loader-w {
-  0.00% { --loader-w: 0vw; }
-  17.39% { --loader-w: 0vw; }
-  17.39% { --loader-w: 0vw; }
-  21.74% { --loader-w: 2.5vw; }
-  26.09% { --loader-w: 4vw; }
-  30.43% { --loader-w: 5vw; }
-  34.78% { --loader-w: 7vw; }
-  39.13% { --loader-w: 10vw; }
-  43.48% { --loader-w: 13vw; }
-  47.83% { --loader-w: 19vw; }
-  52.17% { --loader-w: 25vw; }
-  56.52% { --loader-w: 33vw; }
-  60.87% { --loader-w: 50vw; }
-  65.22% { --loader-w: 75vw; }
-  69.57% { --loader-w: 95vw; }
-  73.91% { --loader-w: 100vw; }
-  100.00% { --loader-w: 100vw; }
+  0.00% {
+    --loader-w: 0vw;
+  }
+  17.39% {
+    --loader-w: 0vw;
+  }
+  17.39% {
+    --loader-w: 0vw;
+  }
+  21.74% {
+    --loader-w: 2.5vw;
+  }
+  26.09% {
+    --loader-w: 4vw;
+  }
+  30.43% {
+    --loader-w: 5vw;
+  }
+  34.78% {
+    --loader-w: 7vw;
+  }
+  39.13% {
+    --loader-w: 10vw;
+  }
+  43.48% {
+    --loader-w: 13vw;
+  }
+  47.83% {
+    --loader-w: 19vw;
+  }
+  52.17% {
+    --loader-w: 25vw;
+  }
+  56.52% {
+    --loader-w: 33vw;
+  }
+  60.87% {
+    --loader-w: 50vw;
+  }
+  65.22% {
+    --loader-w: 75vw;
+  }
+  69.57% {
+    --loader-w: 95vw;
+  }
+  73.91% {
+    --loader-w: 100vw;
+  }
+  100.00% {
+    --loader-w: 100vw;
+  }
 }
 @keyframes loader-num {
-  0.00% { opacity: 0; }
-  8.70% { opacity: 0.3; }
-  17.39% { opacity: 0.35; }
-  17.39% { opacity: 0.35; }
-  21.74% { opacity: 0.45; }
-  26.09% { opacity: 0.6; }
-  30.43% { opacity: 0.7; }
-  34.78% { opacity: 0.8; }
-  39.13% { opacity: 0.95; }
-  43.48% { opacity: 1; }
-  47.83% { opacity: 1; }
-  52.17% { opacity: 1; }
-  56.52% { opacity: 1; }
-  60.87% { opacity: 1; }
-  65.22% { opacity: 1; }
-  69.57% { opacity: 1; }
-  73.91% { opacity: 1; }
-  78.26% { opacity: 0.7; }
-  82.61% { opacity: 0.35; }
-  86.96% { opacity: 0; }
-  100.00% { opacity: 0; }
+  0.00% {
+    opacity: 0;
+  }
+  8.70% {
+    opacity: 0.3;
+  }
+  17.39% {
+    opacity: 0.35;
+  }
+  17.39% {
+    opacity: 0.35;
+  }
+  21.74% {
+    opacity: 0.45;
+  }
+  26.09% {
+    opacity: 0.6;
+  }
+  30.43% {
+    opacity: 0.7;
+  }
+  34.78% {
+    opacity: 0.8;
+  }
+  39.13% {
+    opacity: 0.95;
+  }
+  43.48% {
+    opacity: 1;
+  }
+  47.83% {
+    opacity: 1;
+  }
+  52.17% {
+    opacity: 1;
+  }
+  56.52% {
+    opacity: 1;
+  }
+  60.87% {
+    opacity: 1;
+  }
+  65.22% {
+    opacity: 1;
+  }
+  69.57% {
+    opacity: 1;
+  }
+  73.91% {
+    opacity: 1;
+  }
+  78.26% {
+    opacity: 0.7;
+  }
+  82.61% {
+    opacity: 0.35;
+  }
+  86.96% {
+    opacity: 0;
+  }
+  100.00% {
+    opacity: 0;
+  }
 }
 @keyframes loader-blur {
-  0.00% { filter: blur(0px); }
-  65.22% { filter: blur(0px); }
-  73.91% { filter: blur(2px); }
-  82.61% { filter: blur(3px); }
-  100.00% { filter: blur(3px); }
+  0.00% {
+    filter: blur(0px);
+  }
+  65.22% {
+    filter: blur(0px);
+  }
+  73.91% {
+    filter: blur(2px);
+  }
+  82.61% {
+    filter: blur(3px);
+  }
+  100.00% {
+    filter: blur(3px);
+  }
 }
 @keyframes loader-line {
-  0.00% { opacity: 1; }
-  78.26% { opacity: 1; }
-  86.96% { opacity: 0; }
-  100.00% { opacity: 0; }
+  0.00% {
+    opacity: 1;
+  }
+  78.26% {
+    opacity: 1;
+  }
+  86.96% {
+    opacity: 0;
+  }
+  100.00% {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --intro-delay: 0s; }
-  .loader { display: none; }
+  :root {
+    --intro-delay: 0s;
+  }
+  .loader {
+    display: none;
+  }
 }
 
 /* Scroll down arrow: a gentle, repeating nudge downwards. */
 @keyframes nudge-down {
-  0%, 100% { translate: 0 -1px; }
-  50% { translate: 0 2.5px; }
+  0%,
+  100% {
+    translate: 0 -1px;
+  }
+  50% {
+    translate: 0 2.5px;
+  }
 }
-.nudge-down { animation: nudge-down 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-@media (prefers-reduced-motion: reduce) { .nudge-down { animation: none; } }
+.nudge-down {
+  animation: nudge-down 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge-down {
+    animation: none;
+  }
+}
 
 /* Handwritten "scroll down" (static). The font has one weight; a thin
    outline in the text colour gives the pen line more body. */
 .handwrite {
   display: inline-block;
   -webkit-text-stroke: 0.7px currentColor;
-}
-
-
-/* The peeking kid (src/components/peeker.tsx). Idle: every 7s the head pops
-   up over the ledge, glances left, then right, and ducks again. While the
-   slider moves the root gets [data-watching]: the head comes up, tips up a
-   little to look at the projects, and the eyes follow --look (-1…1, the
-   slider's direction). */
-.peek-head {
-  transform: translateY(40px);
-  animation: peek-pop 7s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
-  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-.peek-eyes {
-  animation: peek-look 7s ease-in-out infinite;
-  transition: transform 0.2s ease-out;
-}
-@keyframes peek-pop {
-  0%, 10% { transform: translateY(40px); }
-  17%, 70% { transform: translateY(0); }
-  80%, 100% { transform: translateY(40px); }
-}
-@keyframes peek-look {
-  0%, 22% { transform: translate(0, 0); }
-  27%, 38% { transform: translate(-2.2px, 0.2px); }
-  44%, 55% { transform: translate(2.2px, 0.2px); }
-  61%, 100% { transform: translate(0, 0); }
-}
-.peek[data-watching] .peek-head {
-  animation: none;
-  transform: translateY(-2px) rotate(calc(var(--look, 0) * 4deg));
-  transform-origin: 60px 46px;
-}
-.peek[data-watching] .peek-eyes {
-  animation: none;
-  transform: translate(calc(var(--look, 0) * 2.2px), -0.9px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .peek-head, .peek-eyes { animation: none; transform: none; }
 }
 
 /* Touch screens: give the small text links (footer, back link) a thumb-sized
