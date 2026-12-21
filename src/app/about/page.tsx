@@ -1,3 +1,4 @@
+import { SocialIcon } from "@/components/social-icon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +16,7 @@ const instagram = links.find((l) => l.label === "Instagram")?.href ?? "#";
 
 export default function About() {
   return (
-    <main className="mx-auto flex w-full max-w-[688px] flex-col gap-10 px-6 py-18 text-[15px] leading-6 tracking-[-0.1px]">
+    <main className="mx-auto flex w-full max-w-[688px] flex-col gap-10 px-4 sm:px-6 py-18 text-[15px] leading-6 tracking-[-0.1px]">
       <Link data-tap href="/" className="text-sm text-dim hover:text-ink">
         ← Paul Bassey
       </Link>
@@ -123,10 +124,16 @@ export default function About() {
         <a href={`mailto:${email}`} className="hover:text-dim">
           {email}
         </a>
-        <span className="flex flex-wrap gap-4">
+        <span className="flex flex-wrap items-center gap-5">
           {links.map((l) => (
-            <a key={l.label} href={l.href} className="hover:text-dim">
-              {l.label}
+            <a
+              key={l.label}
+              href={l.href}
+              aria-label={l.label}
+              title={l.label}
+              className="inline-flex text-ink hover:text-dim"
+            >
+              <SocialIcon name={l.label} />
             </a>
           ))}
         </span>

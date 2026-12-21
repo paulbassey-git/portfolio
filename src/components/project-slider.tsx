@@ -72,6 +72,11 @@ export function ProjectSlider({
     const target = document.querySelector<HTMLElement>("[data-arrows-align]");
     if (!row || !target) return;
     const measure = () => {
+      // Phones: the arrows sit on the column's 16px edge instead.
+      if (window.matchMedia("(max-width: 639px)").matches) {
+        row.style.maxWidth = "none";
+        return;
+      }
       const range = document.createRange();
       range.selectNodeContents(target);
       // Labels tacked onto the heading don't count as its text.
@@ -88,6 +93,7 @@ export function ProjectSlider({
     document.fonts?.ready.then(measure);
     const ro = new ResizeObserver(measure);
     ro.observe(target);
+    ro.observe(document.documentElement);
     return () => ro.disconnect();
   }, []);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -312,12 +318,8 @@ export function ProjectSlider({
     };
 
     // Wheel.
-    // Sideways scrolling (a trackpad swipe, or Shift + mouse wheel) moves the
-    // strip; plain up/down wheel scrolling is left to the page, so a mouse
-    // wheel (most Windows PCs) never gets stuck over the slider.
+    // Any wheel or trackpad scroll over the slider moves the strip.
     const onWheel = (e: WheelEvent) => {
-      const sideways = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      if (!sideways) return;
       e.preventDefault();
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const v = Math.sign(d) * Math.min(Math.abs(d), 150);
@@ -490,7 +492,7 @@ export function ProjectSlider({
           role="region"
           aria-roledescription="carousel"
           aria-label="Selected work. Drag, scroll or use the arrow keys."
-          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y max-sm:left-1/2 max-sm:-my-[13vw] max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
+          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y max-sm:left-1/2 max-sm:my-6 max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
           style={{
             aspectRatio: `${FRAME_W} / ${VISIBLE_H}`,
             // Both fades apply together (intersect multiplies them).

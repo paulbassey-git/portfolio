@@ -1,11 +1,15 @@
+import { SocialIcon } from "@/components/social-icon";
 import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectSlider } from "@/components/project-slider";
-import { RainbowLink, RainbowSecondaryLink } from "@/components/ui/rainbow-button";
+import {
+  RainbowLink,
+  RainbowSecondaryLink,
+} from "@/components/ui/rainbow-button";
 import { email, experience, links, selectedWork } from "@/lib/projects";
 
-const column = "mx-auto w-full max-w-[688px] px-6";
+const column = "mx-auto w-full max-w-[688px] px-4 sm:px-6";
 
 export default function Home() {
   return (
@@ -38,9 +42,12 @@ export default function Home() {
           </div>
         </div>
 
-        <h1 data-arrows-align className="appear [--i:1] max-w-[560px] font-serif text-2xl leading-8 font-medium tracking-[-0.4px]">
-          Brand and product designer. I lead design at OneStudios and help fintech and consumer
-          teams go from idea to launch.{" "}
+        <h1
+          data-arrows-align
+          className="appear [--i:1] max-w-[560px] font-serif text-2xl leading-8 font-medium tracking-[-0.4px]"
+        >
+          Brand and product designer. I lead design at OneStudios and help
+          fintech and consumer teams go from idea to launch.{" "}
           <Link
             href="/about"
             data-arrows-skip
@@ -51,29 +58,45 @@ export default function Home() {
         </h1>
 
         <div className="appear [--i:2] flex flex-wrap items-center gap-4">
-          <RainbowLink href={`mailto:${email}?subject=Let%E2%80%99s%20talk`} className="rounded-full px-[18px]">
+          <RainbowLink
+            href={`mailto:${email}?subject=Let%E2%80%99s%20talk`}
+            className="rounded-full px-[18px]"
+          >
             Book a call
           </RainbowLink>
-          <RainbowSecondaryLink href="/paul-bassey-resume.pdf" download className="rounded-full px-[18px]">
+          <RainbowSecondaryLink
+            href="/paul-bassey-resume.pdf"
+            download
+            className="rounded-full px-[18px]"
+          >
             Download résumé
           </RainbowSecondaryLink>
         </div>
       </header>
 
-      <section aria-labelledby="selected-work" className="appear [--i:3] flex flex-col gap-3">
-        <ProjectSlider projects={selectedWork} headingId="selected-work" columnClass={column} />
+      <section
+        aria-labelledby="selected-work"
+        className="appear [--i:3] flex flex-col gap-3"
+      >
+        <ProjectSlider
+          projects={selectedWork}
+          headingId="selected-work"
+          columnClass={column}
+        />
       </section>
 
-      <div id="after-work" className={`${column} flex scroll-mt-10 flex-col gap-14`}>
-        <figure className="appear [--i:4] flex flex-col gap-3">
-          <blockquote className="text-lg leading-7 tracking-[-0.2px]">
-            “[A short line from a client or teammate about working with Paul.]”
-          </blockquote>
-          <figcaption className="text-sm text-dim">[Name], [Role, Company]</figcaption>
-        </figure>
-
-        <section aria-labelledby="experience" className="appear [--i:5] flex flex-col gap-1 text-sm">
-          <h2 id="experience" className="mb-2 font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px] text-ink">
+      <div
+        id="after-work"
+        className={`${column} flex scroll-mt-10 flex-col gap-14`}
+      >
+        <section
+          aria-labelledby="experience"
+          className="appear [--i:5] flex flex-col gap-1 text-sm"
+        >
+          <h2
+            id="experience"
+            className="mb-2 font-sans text-[18px] leading-6 font-semibold tracking-[-0.3px] text-ink"
+          >
             Experience
           </h2>
           {experience.map((job) => (
@@ -90,10 +113,16 @@ export default function Home() {
           <a href={`mailto:${email}`} className="hover:text-dim">
             {email}
           </a>
-          <span className="flex flex-wrap gap-4">
+          <span className="flex flex-wrap items-center gap-5">
             {links.map((l) => (
-              <a key={l.label} href={l.href} className="hover:text-dim">
-                {l.label}
+              <a
+                key={l.label}
+                href={l.href}
+                aria-label={l.label}
+                title={l.label}
+                className="inline-flex text-ink hover:text-dim"
+              >
+                <SocialIcon name={l.label} />
               </a>
             ))}
           </span>

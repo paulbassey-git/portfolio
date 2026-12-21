@@ -99,7 +99,7 @@ export const archive = [
 
 export const experience = [
   { company: "MadeKnowhere", role: "Senior Designer", years: "2025 – Now" },
-  { company: "OneStudios", role: "Design Lead", years: "2025 – Now" },
+  { company: "OneStudios", role: "Design Lead", years: "2025 – 2026" },
   { company: "Carbon Car Care", role: "Solo Designer", years: "2025 – 2026" },
   { company: "Bloom", role: "Product Designer", years: "2023 – 2024" },
 ];

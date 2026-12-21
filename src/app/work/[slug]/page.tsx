@@ -21,7 +21,7 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
 // summary → details → problem → key decisions → results → CTA → next project.
 export default function CaseStudy(props: PageProps<"/work/[slug]">) {
   return (
-    <main className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-6 py-18 text-[15px] leading-6">
+    <main className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-4 sm:px-6 py-18 text-[15px] leading-6">
       <Link href="/" className="text-sm text-dim hover:text-ink">
         ← Paul Bassey
       </Link>

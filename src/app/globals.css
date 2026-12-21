@@ -308,7 +308,7 @@ html[data-loaded] { --intro-delay: 0s; }
    little to look at the projects, and the eyes follow --look (-1…1, the
    slider's direction). */
 .peek-head {
-  transform: translateY(34px);
+  transform: translateY(40px);
   animation: peek-pop 7s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
   transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
@@ -317,9 +317,9 @@ html[data-loaded] { --intro-delay: 0s; }
   transition: transform 0.2s ease-out;
 }
 @keyframes peek-pop {
-  0%, 10% { transform: translateY(34px); }
+  0%, 10% { transform: translateY(40px); }
   17%, 70% { transform: translateY(0); }
-  80%, 100% { transform: translateY(34px); }
+  80%, 100% { transform: translateY(40px); }
 }
 @keyframes peek-look {
   0%, 22% { transform: translate(0, 0); }

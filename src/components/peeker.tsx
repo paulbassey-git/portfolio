@@ -1,4 +1,4 @@
-// The peeking kid beside "scroll down" (from Paul's sketch): a curly head
+// The peeking kid beside "scroll down" (from Paul's sketch): a head with an afro
 // that pops up over a ledge now and then, glances left and right and ducks
 // again. While the slider moves, ProjectSlider sets data-watching and --look
 // on the root, so the head stays up and the eyes follow the projects.
@@ -6,17 +6,44 @@
 
 const LEDGE = 42;
 
-// Curls: rings of small circles making a dome above the face, built once.
-const CURLS: [number, number][] = [];
-for (const [r, count] of [
-  [16, 13],
-  [12, 10],
-  [8, 7],
-  [4, 3],
-] as const) {
-  for (let k = 0; k < count; k++) {
-    const a = Math.PI + 0.12 + ((Math.PI - 0.24) * k) / (count - 1);
-    CURLS.push([60 + r * Math.cos(a), 29 + r * 0.9 * Math.sin(a)]);
+// Afro: a big rounded cloud of hair around and above the face. Its outline
+// is a ring of small bumps (each a short outward arc), built once.
+const AFRO_C = [60, 34] as const;
+const AFRO_R = [17.5, 14.5] as const;
+const AFRO = (() => {
+  const n = 22;
+  const pt = (a: number, k = 1) =>
+    [
+      AFRO_C[0] + AFRO_R[0] * k * Math.cos(a),
+      AFRO_C[1] + AFRO_R[1] * k * Math.sin(a),
+    ].map((v) => v.toFixed(2));
+  let d = `M${pt(0).join(" ")}`;
+  for (let i = 0; i < n; i++) {
+    const a0 = (2 * Math.PI * i) / n;
+    const a1 = (2 * Math.PI * (i + 1)) / n;
+    const [cx, cy] = pt((a0 + a1) / 2, 1.13);
+    const [x, y] = pt(a1);
+    d += `Q${cx} ${cy} ${x} ${y}`;
+  }
+  return d + "Z";
+})();
+// Hair texture: small light specks scattered through the afro in staggered rows,
+// kept inside its outline (the face covers the ones behind it).
+const AFRO_DOTS: [number, number][] = [];
+for (
+  let y = AFRO_C[1] - AFRO_R[1] + 4;
+  y < AFRO_C[1] + AFRO_R[1] - 2;
+  y += 3.6
+) {
+  const row = Math.round((y - AFRO_C[1]) / 3.6);
+  for (
+    let x = AFRO_C[0] - AFRO_R[0] + 3 + (row % 2 ? 1.9 : 0);
+    x < AFRO_C[0] + AFRO_R[0] - 2;
+    x += 3.8
+  ) {
+    const dx = (x - AFRO_C[0]) / (AFRO_R[0] - 3);
+    const dy = (y - AFRO_C[1]) / (AFRO_R[1] - 3);
+    if (dx * dx + dy * dy < 1) AFRO_DOTS.push([x, y]);
   }
 }
 
@@ -38,7 +65,9 @@ function Hand({ x, flip }: { x: number; flip?: boolean }) {
       {/* thumb up against the ledge */}
       <rect
         x={x - 6.2}
-        y={LEDGE - 4.5} width={3.4} height={5.5}
+        y={LEDGE - 4.5}
+        width={3.4}
+        height={5.5}
         rx={1.7}
         transform={`rotate(-12 ${x - 4.5} ${LEDGE})`}
       />
@@ -74,23 +103,18 @@ export function Peeker({ ref }: { ref?: React.Ref<SVGSVGElement> }) {
       </defs>
       <g clipPath="url(#peek-ledge)">
         <g className="peek-head">
+          {/* afro, behind the face */}
+          <path d={AFRO} {...LINE} fill="currentColor" />
+          <g fill={PAPER} opacity={0.55}>
+            {AFRO_DOTS.map(([cx, cy], i) => (
+              <circle key={i} cx={cx.toFixed(2)} cy={cy.toFixed(2)} r={0.7} />
+            ))}
+          </g>
           {/* ears */}
           <path d="M47.5 42c-4 0-5-7-.6-7.5" {...LINE} fill={PAPER} />
           <path d="M72.5 42c4 0 5-7 .6-7.5" {...LINE} fill={PAPER} />
           {/* face */}
           <ellipse cx="60" cy="45" rx="13" ry="13" {...LINE} fill={PAPER} />
-          {/* curls */}
-          {CURLS.map(([cx, cy], i) => (
-            <circle
-              key={i}
-              cx={cx}
-              cy={cy}
-              r={2.4}
-              {...LINE}
-              strokeWidth={1.15}
-              fill={PAPER}
-            />
-          ))}
           {/* brows */}
           <path
             d="M52 35.2q2.8-1.4 5.6 0M62.4 35.2q2.8-1.4 5.6 0"
