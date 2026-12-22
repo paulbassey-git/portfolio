@@ -46,8 +46,8 @@ export default function Home() {
           data-arrows-align
           className="appear [--i:1] max-w-[560px] font-serif text-2xl leading-8 font-medium tracking-[-0.4px]"
         >
-          Brand and product designer. I lead design at OneStudios and help
-          fintech and consumer teams go from idea to launch.{" "}
+          I consider myself a designer at heart, and I enjoy building highly
+          polished, intuitive brands and products for intended users.{" "}
           <Link
             href="/about"
             data-arrows-skip

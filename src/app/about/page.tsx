@@ -48,18 +48,14 @@ export default function About() {
           team that August. 🚀
         </p>
         <p>
-          Today I co-run OneStudios with my partner, and I’m also a senior
-          designer at MadeKnowhere, an agency where we ship cool stuff. 😎
+          Today I’m a senior designer at MadeKnowhere, an agency where we ship
+          cool stuff. 😎 My latest project is the FILOS mobile app, a
+          pet-affinity neobank that blends everyday banking, rewards and custom
+          cards with emotionally driven features, like per-pet sub-accounts and
+          a first-person AI assistant that speaks as your pet.
         </p>
         <p>
-          My latest project is the FILOS mobile app, a pet-affinity neobank that
-          blends everyday banking, rewards and custom cards with emotionally
-          driven features, like per-pet sub-accounts and a first-person AI
-          assistant that speaks as your pet.
-        </p>
-        <p>
-          I consider myself a designer at heart, and I enjoy building highly
-          polished products. You can find me on{" "}
+          You can find me on{" "}
           <a
             href={x}
             {...(x.startsWith("http") && {
