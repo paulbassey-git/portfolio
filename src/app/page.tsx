@@ -13,7 +13,7 @@ const column = "mx-auto w-full max-w-[688px] px-4 sm:px-6";
 
 export default function Home() {
   return (
-    <main className="flex flex-col gap-14 overflow-x-clip py-18 text-[15px] leading-6 tracking-[-0.1px]">
+    <main className="flex flex-col gap-14 overflow-x-clip py-18 max-sm:pt-10 text-[15px] leading-6 tracking-[-0.1px]">
       {/* Fetch the slider covers with the page so they're ready when it starts (React moves these into <head>). */}
       {selectedWork.map((p) => (
         <link
