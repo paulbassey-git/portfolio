@@ -116,7 +116,7 @@ async function CaseStudyBody({
               {c.videos?.map((v) => <MotionVideo key={v.src} {...v} />)}
               {c.sections.map((s) => (
                 <section key={s.heading} className="flex flex-col gap-3">
-                  <h3 className="font-serif text-xl leading-7 font-medium">
+                  <h3 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">
                     {s.heading}
                   </h3>
                   <Paragraphs items={s.paragraphs} />
