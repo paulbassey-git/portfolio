@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { MotionVideo } from "@/components/motion-video";
 import { RainbowLink } from "@/components/ui/rainbow-button";
 import { email, selectedWork } from "@/lib/projects";
 
@@ -103,13 +104,16 @@ async function CaseStudyBody({
                   />
                 </div>
               )}
-              <header className="flex flex-col gap-2">
-                <p className="text-sm text-dim">{c.kicker}</p>
-                <h2 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">
-                  {c.title}
-                </h2>
-              </header>
-              <Paragraphs items={c.paragraphs} />
+              <div className="flex flex-col gap-3">
+                <header className="flex flex-col gap-2">
+                  {c.kicker && <p className="text-sm text-dim">{c.kicker}</p>}
+                  <h2 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">
+                    {c.title}
+                  </h2>
+                </header>
+                <Paragraphs items={c.paragraphs} />
+              </div>
+              {c.videos?.map((v) => <MotionVideo key={v.src} {...v} />)}
               {c.sections.map((s) => (
                 <section key={s.heading} className="flex flex-col gap-3">
                   <h3 className="font-serif text-xl leading-7 font-medium">

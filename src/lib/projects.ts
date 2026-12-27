@@ -1,13 +1,16 @@
+import type { MotionClip } from "@/components/motion-video";
+
 import { bloom } from "./case-studies/bloom";
 
-/** A written case study: an intro, then chapters with an image, lead paragraphs and sub-sections. */
+/** A written case study: an intro, then chapters with an image, lead paragraphs, optional clips and sub-sections. */
 export type Story = {
   intro: string;
   chapters: {
-    kicker: string;
+    kicker?: string;
     title: string;
     image?: { src: string; alt: string };
     paragraphs: string[];
+    videos?: MotionClip[];
     sections: { heading: string; paragraphs: string[] }[];
   }[];
 };

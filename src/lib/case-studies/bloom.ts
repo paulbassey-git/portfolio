@@ -8,12 +8,26 @@ export const bloom: Story = {
     "Bloom is a Web3 concept that lets people co-own NFTs they couldn't (or wouldn't) buy alone. Instead of one buyer taking on the full cost and risk of an NFT, users stake a percentage of its price into a shared pool, set the pool to public so anyone can join, or set it to private and invite people directly.",
   chapters: [
     {
-      kicker: "Collaborative Investment",
       title: "Making investing a little less lonely",
-      image: { src: framerImage, alt: "Bloom on a phone: co-owning an NFT through a shared pool" },
       paragraphs: [
         "Investing can feel like a full time job if you let it. There are charts to follow, market shifts to make sense of, and plenty of opportunities to second guess yourself. I wanted Bloom’s AI investment bots to make some of that easier without making users feel like they were handing over the keys to their money. The challenge was finding the balance between automation and control. An interface that does too little isn't particularly useful. One that does too much, without explaining itself, is a trust issue waiting to happen.",
         "I approached the experience around making the bots easier to understand, configure, and monitor. Imagine someone who wants exposure to the crypto market but doesn't have the time to watch it all day. They should be able to understand what a bot is designed to do, choose how they want to use it, and see how it's performing without digging through a maze of charts. The goal was to make automation feel less like a black box and more like a tool users could understand and manage. Smart enough to help, clear enough to trust.",
+      ],
+      videos: [
+        {
+          src: "/videos/bloom-buying-together.mp4",
+          poster: "/videos/bloom-buying-together.jpg",
+          label:
+            "Bloom prototype: staking a share in an NFT called The Dude, inviting three people, and owning it together once the pool fills",
+          caption: "Buying together: set a stake, invite players and own a share",
+        },
+        {
+          src: "/videos/bloom-selling-together.mp4",
+          poster: "/videos/bloom-selling-together.jpg",
+          label:
+            "Bloom prototype: proposing a sale, the owners voting yes, and the money being split between them",
+          caption: "Selling together: propose a price, vote and split the money",
+        },
       ],
       sections: [
         {
