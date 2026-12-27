@@ -11,7 +11,7 @@ export type Story = {
     image?: { src: string; alt: string };
     paragraphs: string[];
     videos?: MotionClip[];
-    sections: { heading: string; paragraphs: string[] }[];
+    sections: { heading: string; paragraphs: string[]; video?: MotionClip }[];
   }[];
 };
 

@@ -10,8 +10,9 @@ export const bloom: Story = {
     {
       title: "Making investing a little less lonely",
       paragraphs: [
-        "Investing can feel like a full time job if you let it. There are charts to follow, market shifts to make sense of, and plenty of opportunities to second guess yourself. I wanted Bloom’s AI investment bots to make some of that easier without making users feel like they were handing over the keys to their money. The challenge was finding the balance between automation and control. An interface that does too little isn't particularly useful. One that does too much, without explaining itself, is a trust issue waiting to happen.",
-        "I approached the experience around making the bots easier to understand, configure, and monitor. Imagine someone who wants exposure to the crypto market but doesn't have the time to watch it all day. They should be able to understand what a bot is designed to do, choose how they want to use it, and see how it's performing without digging through a maze of charts. The goal was to make automation feel less like a black box and more like a tool users could understand and manage. Smart enough to help, clear enough to trust.",
+        "Buying an expensive NFT on your own can feel like a lot. You carry the full cost and the full risk, and there's nobody around to talk you out of it. I wanted Bloom to make that a little less lonely by letting people buy one together, without making the money side feel vague. The challenge was trust. If people are going to put money into something with others, they need to know what they're paying, what they'll own, and what happens if the group never comes together.",
+        "I designed the flow around one person getting things started. They pick an NFT, choose how many players can join, set a minimum investment, and enter their own stake. Bloom then shows the share that stake would give them. In the example here, $540 towards a $1,350 pool works out to 40%. Everything is laid out once more before they confirm with Face ID, so there are no surprises after the money moves.",
+        "From there, they invite people they trust and watch the pool fill as each person adds a stake. I also wanted the less exciting outcome to be clear from the start. Bloom holds each stake until the pool is full, and if it doesn't fill in time, everyone gets their money back. When it does fill, the money buys the NFT and each person owns a share that matches what they put in.",
       ],
       videos: [
         {
@@ -21,22 +22,29 @@ export const bloom: Story = {
             "Bloom prototype: staking a share in an NFT called The Dude, inviting three people, and owning it together once the pool fills",
           caption: "Buying together: set a stake, invite players and own a share",
         },
-        {
-          src: "/videos/bloom-selling-together.mp4",
-          poster: "/videos/bloom-selling-together.jpg",
-          label:
-            "Bloom prototype: proposing a sale, the owners voting yes, and the money being split between them",
-          caption: "Selling together: propose a price, vote and split the money",
-        },
       ],
       sections: [
+        {
+          heading: "Letting go should be a group decision",
+          paragraphs: [
+            "Buying together is the exciting part. Selling is where things can get awkward. One person wants to take the profit, another wants to hold on, and nobody wants to find out that someone else made the call for them. I wanted anyone in the pool to be able to suggest a sale, while leaving the final decision with the group.",
+            "I started the flow with an asking price. Before the vote opens, Bloom shows the marketplace fee, what the pool would receive, and what the person proposing the sale would take home. Everyone then gets a vote that carries the weight of their share, and the sale only goes ahead if players holding more than half of the pool say yes. Once the NFT sells, the money is split by share, and each person can see what they put in next to what they got back. I wanted the ending to feel as clear as the beginning.",
+          ],
+        },
         {
           heading: "Designing for Shared Ownership and Fair Exits",
           paragraphs: [
             "My approach was to separate ownership of the underlying NFT from each contributor's economic interest in the pool. Rather than allowing an individual to trigger the sale of the asset, I explored a controlled exit process that prioritised continuity for the remaining members while giving the departing contributor a fair way out.",
             "For the MVP, I proposed keeping the NFT intact within a dedicated, appropriately governed custody arrangement while maintaining an ownership ledger that recorded each member's contribution, percentage interest, and any subsequent changes. A mandatory pool agreement would establish the rules for valuation, exit windows, buyout priority, voting thresholds, fees, and dispute resolution before anyone committed funds. This would give contributors a shared understanding of their rights and responsibilities from the outset, rather than leaving critical decisions to be negotiated during a disagreement.",
-            "The primary exit route would be a member buyout. When someone requested to leave, the remaining contributors would have a defined window to purchase their interest at a value determined by the pool's agreed valuation method. If the buyout failed, the departing member's interest could be offered to an eligible external buyer, provided the ownership structure supported such a transfer. Collective liquidation would remain a last resort, governed by predefined rules. Where a buyout occurred, payment and the transfer of the departing member's economic interest would need to happen together, reducing the risk of either party being left exposed.",
+            "The primary exit route would be a member buyout. When someone requested to leave, the remaining contributors would have a defined window to purchase their interest at a value determined by the pool's agreed valuation method. If the buyout failed, the departing member's interest could be offered to an eligible external buyer, provided the ownership structure supported such a transfer. Selling the whole NFT would stay a separate decision, made by a vote of the group rather than triggered by one person leaving. Where a buyout occurred, payment and the transfer of the departing member's economic interest would need to happen together, reducing the risk of either party being left exposed.",
           ],
+          video: {
+            src: "/videos/bloom-selling-together.mp4",
+            poster: "/videos/bloom-selling-together.jpg",
+            label:
+              "Bloom prototype: leaving a pool by offering a 40% share to the other players first, then selling it to an outside buyer",
+            caption: "Leaving a pool: see your price, ask the players, then sell your share",
+          },
         },
         {
           heading: "Balancing Product Simplicity with Financial Complexity",
@@ -45,6 +53,13 @@ export const bloom: Story = {
             "The design principle behind the solution was straightforward: a contributor should have a fair exit without automatically jeopardising everyone else's investment. I also recognised that a voting mechanism alone could not guarantee a payout; the pool needed a realistic path to liquidity, whether through a member buyout, an external transfer, or an agreed liquidation process. By making these constraints explicit, the product could set more honest expectations about what members owned and what leaving the pool would involve.",
             "What I’m most proud of is that this feature pushed me to think beyond screens, flows, and interaction patterns. It required me to consider incentives, financial accountability, ownership rights, and human behaviour within a shared investment environment. The outcome was a more considered product direction built around transparency, fairness, and trust, with a foundation that could evolve from a straightforward MVP into a more sophisticated collaborative investment platform.",
           ],
+          video: {
+            src: "/videos/bloom-joining-a-pool.mp4",
+            poster: "/videos/bloom-joining-a-pool.jpg",
+            label:
+              "Bloom prototype: joining a pool with $324 for a 24% share, opening a pool rule to see how it works, agreeing to the rules, then seeing the share on the ownership record",
+            caption: "Joining a pool: see your share, read the rules in plain words, then agree and pay",
+          },
         },
       ],
     },
