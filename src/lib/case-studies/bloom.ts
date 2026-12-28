@@ -76,6 +76,13 @@ export const bloom: Story = {
             "The outcome I was working toward was a more accessible approach to crypto investment management, one that reduced the cognitive burden of configuring and monitoring strategies without compromising user agency. What made this feature particularly interesting to me as a designer was the need to balance two seemingly opposing qualities: the simplicity of conversation and the rigour of financial software.",
             "Ultimately, the experience reinforced an important principle in designing AI-powered products: intelligence alone does not create a good user experience. The real value lies in translating that intelligence into something people can understand, trust, and use confidently, especially when the decisions involved have tangible financial consequences.",
           ],
+          video: {
+            src: "/videos/bloom-understanding-a-bot.mp4",
+            poster: "/videos/bloom-understanding-a-bot.jpg",
+            label:
+              "Bloom prototype: opening a weekly Ethereum bot to see why it is down, asking why it skipped a week and what would happen with bigger drops, then changing the plan from 3% to 4%",
+            caption: "Understanding a bot: see how it's doing, ask why, then change the plan",
+          },
         },
       ],
     },
