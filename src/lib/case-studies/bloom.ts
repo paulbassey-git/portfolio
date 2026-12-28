@@ -1,8 +1,6 @@
 import type { Story } from "@/lib/projects";
 
 // Copied from the Bloom page of the Framer site (work in progress there too).
-const framerImage = "https://framerusercontent.com/images/mjaK7YxNJldw705QvbJyyyW8NnI.jpg";
-
 export const bloom: Story = {
   intro:
     "Bloom is a Web3 concept that lets people co-own NFTs they couldn't (or wouldn't) buy alone. Instead of one buyer taking on the full cost and risk of an NFT, users stake a percentage of its price into a shared pool, set the pool to public so anyone can join, or set it to private and invite people directly.",
@@ -54,31 +52,13 @@ export const bloom: Story = {
             caption: "Joining a pool: see your share, read the rules in plain words, then agree and pay",
           },
         },
-      ],
-    },
-    {
-      kicker: "AI-Powered Investment Bots",
-      title: "Making Crypto Investing More Intuitive Through AI",
-      image: { src: framerImage, alt: "Bloom on a phone: AI-powered investment bots" },
-      paragraphs: [
-        "Investing in crypto can feel overwhelming, particularly for users who lack the time, experience, or technical knowledge to make sense of market movements and investment strategies. Between monitoring asset performance, understanding market signals, and deciding when to act, the process can quickly become demanding. For Bloom, I explored how AI could make this experience more approachable by introducing investment bots that allowed users to interact with their investment strategies conversationally, rather than relying entirely on complex dashboards and manual decision-making.",
-        "The idea was to move beyond presenting users with data and give them a more intuitive way to understand and act on it. Instead of navigating multiple screens to interpret their portfolio or configure an investment strategy, users could communicate their intentions in natural language and receive contextual guidance from an AI-powered assistant. This created an opportunity to make investment management feel less technical without removing the visibility and control users needed when making financial decisions.",
-      ],
-      sections: [
         {
           heading: "Designing a Conversational Investment Experience",
           paragraphs: [
-            "The central design challenge was determining how to translate a conversational request into an investment strategy users could understand, review, and manage. A chat interface alone would not solve the problem if users could not understand what the bot intended to do or how its actions might affect their investments.",
-            "I approached the experience by treating conversation as the entry point, not the entire product. The bot needed to understand a user's intent, clarify ambiguous instructions, and translate requests into structured investment parameters. Users would then be able to review the proposed strategy, understand its conditions, and confirm the configuration before any consequential action took place. This helped bridge the gap between the simplicity of natural language and the precision required for financial products.",
-            "For example, a user might want to automate a strategy around a particular digital asset without having to monitor the market constantly. Rather than exposing them immediately to technical configurations, the bot could guide them through the relevant parameters, explain the implications of their choices, and present a clear summary of the strategy before activation. The aim was to reduce unnecessary complexity while ensuring that users remained informed participants in the process.",
-          ],
-        },
-        {
-          heading: "Balancing Automation with User Control",
-          paragraphs: [
-            "One of the most important considerations was trust. Investment automation introduces a different level of responsibility because users are not simply consuming information; they may be authorising a system to act on their behalf. An experience that felt effortless but obscured its underlying logic could undermine confidence, particularly when financial outcomes were uncertain.",
-            "To address this, I prioritised transparency and deliberate user control throughout the proposed experience. Users needed visibility into their active bots, configured strategies, investment allocations, and activity history. The interface also needed to distinguish between AI-generated suggestions and actions that had actually been executed. Where a request was ambiguous, the bot should ask for clarification rather than make assumptions. Where an action involved meaningful financial consequences, the user should have an opportunity to review and approve it.",
-            "I also considered how the experience should communicate uncertainty. AI should not present market predictions as guarantees or imply that automation eliminates investment risk. Clear explanations, visible strategy conditions, and accessible controls for pausing or stopping a bot would help users understand both the value and the limitations of the feature.",
+            "Beyond shared ownership, I wanted Bloom to support people who were interested in crypto but didn't have the time or confidence to follow the market closely. I explored this through AI-powered investment bots: users could describe what they wanted in their own words, and a bot would carry it out within the limits they set.",
+            "The central design challenge was trust. Investment automation introduces a different level of responsibility because users are not simply consuming information; they may be authorising a system to act on their behalf. A chat interface alone would not solve the problem if users could not understand what the bot intended to do or how its actions might affect their investments.",
+            "I approached the experience by treating conversation as the entry point, not the entire product. The bot needed to understand a user's intent, ask for clarification rather than make assumptions, and translate the request into structured investment parameters. Users would then be able to review the proposed strategy, understand its conditions, and approve it before any consequential action took place.",
+            "Once a bot was running, I prioritised transparency and deliberate user control. Users needed visibility into their active bots, configured strategies, investment allocations, and activity history, with a clear distinction between AI-generated suggestions and actions that had actually been executed. I also considered how the experience should communicate uncertainty. AI should not present market predictions as guarantees or imply that automation eliminates investment risk, so clear explanations, visible strategy conditions, and accessible controls for pausing or stopping a bot would help users understand both the value and the limitations of the feature.",
           ],
           video: {
             src: "/videos/bloom-investment-bot.mp4",
