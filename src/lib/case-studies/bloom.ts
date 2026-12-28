@@ -25,13 +25,6 @@ export const bloom: Story = {
       ],
       sections: [
         {
-          heading: "Letting go should be a group decision",
-          paragraphs: [
-            "Buying together is the exciting part. Selling is where things can get awkward. One person wants to take the profit, another wants to hold on, and nobody wants to find out that someone else made the call for them. I wanted anyone in the pool to be able to suggest a sale, while leaving the final decision with the group.",
-            "I started the flow with an asking price. Before the vote opens, Bloom shows the marketplace fee, what the pool would receive, and what the person proposing the sale would take home. Everyone then gets a vote that carries the weight of their share, and the sale only goes ahead if players holding more than half of the pool say yes. Once the NFT sells, the money is split by share, and each person can see what they put in next to what they got back. I wanted the ending to feel as clear as the beginning.",
-          ],
-        },
-        {
           heading: "Designing for Shared Ownership and Fair Exits",
           paragraphs: [
             "My approach was to separate ownership of the underlying NFT from each contributor's economic interest in the pool. Rather than allowing an individual to trigger the sale of the asset, I explored a controlled exit process that prioritised continuity for the remaining members while giving the departing contributor a fair way out.",
