@@ -80,6 +80,13 @@ export const bloom: Story = {
             "To address this, I prioritised transparency and deliberate user control throughout the proposed experience. Users needed visibility into their active bots, configured strategies, investment allocations, and activity history. The interface also needed to distinguish between AI-generated suggestions and actions that had actually been executed. Where a request was ambiguous, the bot should ask for clarification rather than make assumptions. Where an action involved meaningful financial consequences, the user should have an opportunity to review and approve it.",
             "I also considered how the experience should communicate uncertainty. AI should not present market predictions as guarantees or imply that automation eliminates investment risk. Clear explanations, visible strategy conditions, and accessible controls for pausing or stopping a bot would help users understand both the value and the limitations of the feature.",
           ],
+          video: {
+            src: "/videos/bloom-investment-bot.mp4",
+            poster: "/videos/bloom-investment-bot.jpg",
+            label:
+              "Bloom prototype: asking for a weekly Ethereum bot in one sentence, answering two questions, checking the plan, turning it on with Face ID, seeing what it bought and skipped, then pausing it",
+            caption: "Setting up a bot: ask in your own words, check the plan, then watch it and pause it",
+          },
         },
         {
           heading: "Designing for Clarity, Not Just Intelligence",
