@@ -5,6 +5,8 @@ import { bloom } from "./case-studies/bloom";
 /** A written case study: an intro, then chapters with an image, lead paragraphs, optional clips and sub-sections. */
 export type Story = {
   intro: string;
+  /** One last paragraph after every chapter, styled like the intro. */
+  closing?: string;
   chapters: {
     kicker?: string;
     title: string;

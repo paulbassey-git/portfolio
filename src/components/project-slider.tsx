@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Project } from "@/lib/projects";
 
+import { hapticTap } from "@/lib/haptic";
 import { cn } from "@/lib/utils";
 
 import { Lounger } from "./lounger";
@@ -43,6 +44,10 @@ const INTRO_DELAY = 250;
 // touch, scroll, drag or key, and pausing while the pointer is over it.
 const IDLE_AFTER_MS = 2500;
 const IDLE_SECONDS_PER_PROJECT = 7;
+// Haptics: a project taps when it comes this close (world units) to the middle,
+// and can tap again once it has moved this far away.
+const TAP_WITHIN = 0.06;
+const TAP_REARM = 0.4;
 // World units → CSS: px per unit is this many cqw of the stage width.
 const UNIT_CQW = 24.353;
 // Framer fades the slider's outer 117px of 1028px into the page.
@@ -192,6 +197,8 @@ export function ProjectSlider({
     let timer: ReturnType<typeof setTimeout> | null = null;
     let raf = 0;
     let activeIndex = -1;
+    // The project that last tapped, so each one taps once per pass.
+    let tapped = -1;
     const settle = (ms: number) => {
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => (F = false), ms);
@@ -242,6 +249,8 @@ export function ProjectSlider({
     api.current = { go, active: 0 };
 
     const positions = new Array<number>(n).fill(0);
+    let wasNearest = -1,
+      wasAt = 0;
     const frame = (time: number) => {
       raf = requestAnimationFrame(frame);
       const motion = !reduce.matches;
@@ -317,6 +326,19 @@ export function ProjectSlider({
         api.current!.active = nearestIndex;
         setActive(nearestIndex);
       }
+      // One tap as each project reaches (or shoots past) the middle, only while
+      // the visitor is moving the strip, never for the intro or the idle drift.
+      const at = positions[nearestIndex];
+      const crossed = wasNearest === nearestIndex && wasAt * at < 0;
+      if (nearestIndex !== tapped && (crossed || nearest < TAP_WITHIN)) {
+        tapped = nearestIndex;
+        if (motion && lastInput && time - lastInput < IDLE_AFTER_MS)
+          hapticTap();
+      } else if (tapped >= 0 && Math.abs(positions[tapped]) > TAP_REARM) {
+        tapped = -1;
+      }
+      wasNearest = nearestIndex;
+      wasAt = at;
       if (started)
         glr?.render(
           width,
@@ -511,7 +533,9 @@ export function ProjectSlider({
         </div>
       </div>
 
-      {/* The slider, with the Scroll down button floating over its lower edge. */}
+      {/* The slider, with the Scroll down button floating over its lower edge.
+          The stage is lifted 22px so the tallest card has equal space above (to the
+          arrows) and below (to the buttons). */}
       <div className="relative">
         <div
           ref={stageRef}
@@ -519,7 +543,7 @@ export function ProjectSlider({
           role="region"
           aria-roledescription="carousel"
           aria-label="Selected work. Drag, scroll or use the arrow keys."
-          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y max-sm:left-1/2 max-sm:mt-[-76px] max-sm:mb-6 max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
+          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y sm:-mt-[22px] sm:mb-[22px] max-sm:left-1/2 max-sm:mt-[-47px] max-sm:mb-[-55px] max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
           style={{
             aspectRatio: `${FRAME_W} / ${VISIBLE_H}`,
             // Both fades apply together (intersect multiplies them).
@@ -591,7 +615,7 @@ export function ProjectSlider({
             )}
           >
             <span className="relative z-10 inline-flex items-center">
-              See all selected works
+              See all works
             </span>
           </Link>
           {/* Hidden on phones. The lounging reader and the handwritten "scroll down" (static),

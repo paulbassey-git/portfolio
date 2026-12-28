@@ -488,7 +488,7 @@ html[data-loaded] {
   --rb-4: hsl(var(--color-5));
   --rb-5: hsl(var(--color-1));
 }
-/* home: See all selected works */
+/* home: See all works */
 .rb.glow-c {
   --rb-1: hsl(var(--color-3));
   --rb-2: hsl(var(--color-1));

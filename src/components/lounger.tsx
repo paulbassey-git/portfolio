@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // Beside the handwritten "scroll down": a figure (Paul's drawing) sits on the
-// line with his back against the "s", scrolling his phone. Now and then a
+// line with his back against the "s", scrolling his phone. Every few seconds a
 // butterfly (Paul's doodle) flutters in from the left and lands on his knee.
 // He looks up at it. It takes off over his head, out to the right and down
 // towards the Experience section, fading out, and his head follows it the
@@ -66,6 +66,18 @@ const OUT: Pt[] = [
   [W + 16, LINE_Y + 130],
 ];
 
+// At the end of a case study he is drawn bigger and sits near the page's right
+// edge, so the butterfly leaves closer in and doesn't fly as far down.
+const OUT_ENDING: Pt[] = [
+  ...OUT.slice(0, 3),
+  [HEAD_TOP[0], HEAD_TOP[1] - 17],
+  [W + 2, HEAD_TOP[1] - 8],
+  [W + 5, LINE_Y - 8],
+  [W + 1, LINE_Y + 14],
+  [W + 5, LINE_Y + 36],
+  [W + 1, LINE_Y + 56],
+];
+
 // Catmull-Rom through the points, t in 0…1.
 function along(pts: Pt[], t: number): Pt {
   const n = pts.length - 1;
@@ -114,13 +126,22 @@ const TURN_MS = 820;
 const IN_MS = 3800;
 const PERCH_MS = 3800;
 const OUT_MS = 4600;
+const OUT_ENDING_MS = 3800;
+// At the end of a case study: this many times the homepage's size.
+const ENDING_SCALE = 2;
 
 function mask(src: string): React.CSSProperties {
   const m = `url(${src}) center / 100% 100% no-repeat`;
   return { mask: m, WebkitMask: m };
 }
 
-export function Lounger() {
+/**
+ * `ending`: the version that sits on the line above "Got a wild idea?". It is
+ * bigger, uses that section's top border as its line, also plays on phones and
+ * only plays while it is on screen.
+ */
+export function Lounger({ ending = false }: { ending?: boolean }) {
+  const rootRef = useRef<HTMLSpanElement>(null);
   const flyRef = useRef<HTMLSpanElement>(null);
   const wingRef = useRef<HTMLSpanElement>(null);
   const headRef = useRef<HTMLSpanElement>(null);
@@ -200,11 +221,18 @@ export function Lounger() {
       Math.sin(t / 240 + seed[2]) * 2.4,
     ];
 
-    // Phones don't show the scene (it's hidden with "scroll down"), so the
-    // clock simply stands still there.
+    const out = ending ? OUT_ENDING : OUT;
+    const outMs = ending ? OUT_ENDING_MS : OUT_MS;
+    // Phones don't show the homepage scene (it's hidden with "scroll down"),
+    // and the ending waits until it is scrolled to: the clock stands still.
     const phone = window.matchMedia("(max-width: 639px)");
+    let onScreen = !ending;
+    const io = ending
+      ? new IntersectionObserver(([e]) => (onScreen = e.isIntersecting))
+      : null;
+    if (rootRef.current) io?.observe(rootRef.current);
     const frame = (now: number) => {
-      if (phone.matches) {
+      if (ending ? !onScreen : phone.matches) {
         last = 0;
         raf = requestAnimationFrame(frame);
         return;
@@ -253,13 +281,13 @@ export function Lounger() {
           go("out");
         }
       } else if (phase === "out") {
-        const k = clamp(t / OUT_MS, 0, 1);
+        const k = clamp(t / outMs, 0, 1);
         // A quick hop off, then an easy drift.
         const u = k < 0.1 ? 1.5 * k : 0.15 + (0.85 * (k - 0.1)) / 0.9;
         const lift = smooth(0, 0.08, k);
         const { open, bob } = flap(dt, 10);
         const w = wander(clock);
-        const p = along(OUT, u);
+        const p = along(out, u);
         const pos: Pt = [p[0] + w[0] * lift, p[1] + (w[1] + bob) * lift];
         draw(pos, open, 1 - smooth(0.72, 1, k), dt);
         // Once it is clearly past his head he turns round to keep it in
@@ -270,7 +298,7 @@ export function Lounger() {
       } else {
         // A moment still, looking where it went, then back to the phone.
         fly.style.opacity = "0";
-        if (t > waitFor) go("wait", 16000 + rand() * 10000);
+        if (t > waitFor) go("wait", 3000 + rand() * 2000);
       }
 
       if (phase === "wait" || phase === "in") {
@@ -312,20 +340,37 @@ export function Lounger() {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf);
+      io?.disconnect();
+    };
+  }, [ending]);
 
   return (
     <span
+      ref={rootRef}
       aria-hidden="true"
-      className="relative inline-block shrink-0"
-      style={{ width: W, height: H }}
+      className={
+        ending
+          ? "pointer-events-none absolute top-0 right-4 block origin-top-right sm:right-6"
+          : "relative inline-block shrink-0"
+      }
+      style={{
+        width: W,
+        height: H,
+        // Puts his line on the section's top border.
+        ...(ending && {
+          transform: `translateY(${-LINE_Y * ENDING_SCALE}px) scale(${ENDING_SCALE})`,
+        }),
+      }}
     >
       {/* the line he sits on */}
-      <span
-        className="absolute inset-x-0 h-[1.3px] rounded-full bg-current"
-        style={{ top: LINE_Y }}
-      />
+      {!ending && (
+        <span
+          className="absolute inset-x-0 h-[1.3px] rounded-full bg-current"
+          style={{ top: LINE_Y }}
+        />
+      )}
       <span
         className="absolute"
         style={{

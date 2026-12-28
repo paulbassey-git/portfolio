@@ -4,9 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Lounger } from "@/components/lounger";
 import { MotionVideo } from "@/components/motion-video";
-import { RainbowLink } from "@/components/ui/rainbow-button";
+import {
+  RainbowLink,
+  rainbowSecondaryClasses,
+} from "@/components/ui/rainbow-button";
 import { email, selectedWork } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return selectedWork.map((p) => ({ slug: p.slug }));
@@ -21,17 +26,20 @@ export async function generateMetadata(
 }
 
 // Case-study template, following the approved outline:
-// summary → details → problem → key decisions → results → CTA → next project.
+// summary → details → the written story → CTA → next project.
 export default function CaseStudy(props: PageProps<"/work/[slug]">) {
   return (
-    <main className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-4 sm:px-6 py-18 text-[15px] leading-6">
-      <Link href="/" className="text-sm text-dim hover:text-ink">
-        ← Paul Bassey
-      </Link>
-      {/* The project is read from the URL inside Suspense so navigations stay instant. */}
-      <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <CaseStudyBody params={props.params} />
-      </Suspense>
+    // Clipped at the screen edge: the drawing turns and flies past the column.
+    <main className="w-full overflow-x-clip">
+      <div className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-4 sm:px-6 py-18 text-[15px] leading-6">
+        <Link href="/" className="text-sm text-dim hover:text-ink">
+          ← Paul Bassey
+        </Link>
+        {/* The project is read from the URL inside Suspense so navigations stay instant. */}
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <CaseStudyBody params={props.params} />
+        </Suspense>
+      </div>
     </main>
   );
 }
@@ -49,11 +57,13 @@ async function CaseStudyBody({
 
   return (
     <>
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-2">
         <h1 className="font-serif text-4xl leading-tight font-medium tracking-[-0.6px]">
           {project.title}
         </h1>
-        <p className="text-lg leading-7 text-dim">{project.summary}</p>
+        <p className="font-mono text-[14px] leading-5 text-balance text-dim uppercase">
+          {project.summary}
+        </p>
       </header>
 
       {project.cover ? (
@@ -78,8 +88,6 @@ async function CaseStudyBody({
           ["Role", project.role],
           ["Client", project.client],
           ["Year", project.year],
-          // Until there are numbers, written case studies skip this slot.
-          ...(project.story ? [] : [["Results", "[2–3 numbers]"]]),
         ].map(([label, value]) => (
           <div key={label} className="flex flex-col">
             <dt className="text-dim">{label}</dt>
@@ -88,7 +96,8 @@ async function CaseStudyBody({
         ))}
       </dl>
 
-      {project.story ? (
+      {/* Projects without a written story yet show just the header, cover and details. */}
+      {project.story && (
         <>
           <p className="font-serif text-xl leading-8">{project.story.intro}</p>
           {project.story.chapters.map((c) => (
@@ -127,41 +136,73 @@ async function CaseStudyBody({
               ))}
             </article>
           ))}
-        </>
-      ) : (
-        <>
-          <Section title="The problem">
-            [What was broken, for whom, and why it mattered.]
-          </Section>
-          <Section title="[Decision 1, written as a story headline]">
-            [What you chose, what you didn’t, and why.]
-          </Section>
-          <Section title="[Decision 2]">[…]</Section>
-          <Section title="[Decision 3]">[…]</Section>
-          <Section title="Results">
-            [Launch status and numbers, plus a client quote.]
-          </Section>
+          {project.story.closing && (
+            <p className="font-serif text-xl leading-8">
+              {project.story.closing}
+            </p>
+          )}
         </>
       )}
 
-      <div className="flex flex-col items-start gap-4 border-t border-line pt-10">
-        <p className="font-serif text-2xl leading-8">
-          Building something like this? Let’s talk.
-        </p>
-        <RainbowLink
-          href={`mailto:${email}`}
-          className="glow-f rounded-full px-[18px]"
-        >
-          Book a call
-        </RainbowLink>
-      </div>
+      {/* Paul's drawing (the homepage's lounging reader) sits on the top line. */}
+      <section className="relative mt-16 flex flex-col gap-6 border-t border-ink pt-10">
+        <Lounger ending />
+        <div className="flex flex-col gap-2">
+          <h2 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px] sm:text-[32px] sm:leading-10 sm:tracking-[-0.5px]">
+            Got a wild idea? I’m all ears.
+          </h2>
+          <p className="max-w-[460px] text-dim">
+            Bring the messy version: a rough sketch, a voice note, half a
+            thought. We’ll figure out the rest together.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <RainbowLink
+            href={`mailto:${email}`}
+            className="glow-f rounded-full px-[18px]"
+          >
+            Book a call
+          </RainbowLink>
+          <Link
+            href="/archive"
+            className={cn(
+              rainbowSecondaryClasses,
+              "glow-b rounded-full px-[18px]",
+            )}
+          >
+            <span className="relative z-10">See all works</span>
+          </Link>
+        </div>
+      </section>
 
       <Link
         href={`/work/${next.slug}`}
-        className="flex justify-between gap-4 border-t border-line pt-6 text-sm hover:text-dim"
+        className="group flex items-start justify-between gap-6 border-t border-line pt-6"
       >
-        <span className="text-dim">Next project</span>
-        <span>{next.title} →</span>
+        {/* Lifted so the letters, not the line box, meet the top of the image. */}
+        <span className="-mt-[5px] flex flex-col gap-1">
+          <span className="text-sm text-dim">Next project</span>
+          <span className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">
+            {next.title}{" "}
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+            >
+              →
+            </span>
+          </span>
+        </span>
+        {next.cover && (
+          <span className="relative block aspect-[3/2] w-32 shrink-0 overflow-hidden rounded-lg bg-chip sm:w-44">
+            <Image
+              src={next.cover.src}
+              alt=""
+              fill
+              sizes="(max-width: 639px) 128px, 176px"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+            />
+          </span>
+        )}
       </Link>
     </>
   );
@@ -174,20 +215,5 @@ function Paragraphs({ items }: { items: string[] }) {
         <p key={p.slice(0, 40)}>{p}</p>
       ))}
     </div>
-  );
-}
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="flex flex-col gap-3">
-      <h2 className="font-serif text-xl leading-7 font-medium">{title}</h2>
-      <p className="text-dim">{children}</p>
-    </section>
   );
 }

@@ -3,7 +3,7 @@ import type { Story } from "@/lib/projects";
 // Copied from the Bloom page of the Framer site (work in progress there too).
 export const bloom: Story = {
   intro:
-    "Bloom is a Web3 concept that lets people co-own NFTs they couldn't (or wouldn't) buy alone. Instead of one buyer taking on the full cost and risk of an NFT, users stake a percentage of its price into a shared pool, set the pool to public so anyone can join, or set it to private and invite people directly.",
+    "Bloom is a Web3 product that lets people co-own NFTs they couldn't (or wouldn't) buy alone. Instead of one buyer taking on the full cost and risk of an NFT, users stake a percentage of its price into a shared pool, set the pool to public so anyone can join, or set it to private and invite people directly.",
   chapters: [
     {
       title: "Making investing a little less lonely",
@@ -87,4 +87,6 @@ export const bloom: Story = {
       ],
     },
   ],
+  closing:
+    "Looking back, buying together, leaving a pool, and handing a plan to a bot all came down to the same thing: people need to see what is happening to their money before they can trust it. Bloom is currently in development, and the next step is user testing and getting the product into the hands of real users. What I'm taking with me is simple. When money is involved, good design is less about making things feel exciting and more about making sure nobody is left guessing.",
 };
