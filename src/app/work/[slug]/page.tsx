@@ -148,12 +148,14 @@ async function CaseStudyBody({
       <section className="relative mt-16 flex flex-col gap-6 border-t border-ink pt-10">
         <Lounger ending />
         <div className="flex flex-col gap-2">
-          <h2 className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px] sm:text-[32px] sm:leading-10 sm:tracking-[-0.5px]">
+          {/* Geist Serif comes in one weight, so a hairline stroke makes it bold. */}
+          <h2 className="font-serif text-2xl leading-8 font-medium [-webkit-text-stroke:0.6px_currentColor] tracking-[-0.3px] sm:text-[28px] sm:leading-9 sm:tracking-[-0.4px]">
             Got a wild idea? I’m all ears.
           </h2>
           <p className="max-w-[460px] text-dim">
-            Bring the messy version: a rough sketch, a voice note, half a
-            thought. We’ll figure out the rest together.
+            Bring the messy version: a rough sketch, a voice note,{" "}
+            <br className="max-sm:hidden" />
+            half a thought. We’ll figure out the rest together.
           </p>
         </div>
         <div className="flex flex-wrap gap-4">
