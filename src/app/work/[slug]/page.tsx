@@ -88,7 +88,7 @@ async function CaseStudyBody({
           </div>
         )}
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-[auto_auto_auto] justify-between gap-x-3 text-sm sm:grid-cols-4 sm:justify-normal sm:gap-x-6">
           {[
             ["Role", project.role],
             ["Client", project.client],
