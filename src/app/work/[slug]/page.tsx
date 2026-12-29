@@ -31,8 +31,11 @@ export default function CaseStudy(props: PageProps<"/work/[slug]">) {
   return (
     // Clipped at the screen edge: the drawing turns and flies past the column.
     <main className="w-full overflow-x-clip">
-      <div className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-4 sm:px-6 py-18 text-[15px] leading-6">
-        <Link href="/" className="text-sm text-dim hover:text-ink">
+      <div className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-4 sm:px-6 py-18 max-sm:gap-10 max-sm:pt-10 text-[15px] leading-6">
+        <Link
+          href="/"
+          className="text-sm text-dim hover:text-ink max-sm:-mb-4"
+        >
           ← Paul Bassey
         </Link>
         {/* The project is read from the URL inside Suspense so navigations stay instant. */}
@@ -57,44 +60,47 @@ async function CaseStudyBody({
 
   return (
     <>
-      <header className="flex flex-col gap-2">
-        <h1 className="font-serif text-4xl leading-tight font-medium tracking-[-0.6px]">
-          {project.title}
-        </h1>
-        <p className="font-mono text-[14px] leading-5 text-balance text-dim uppercase">
-          {project.summary}
-        </p>
-      </header>
+      {/* On phones the title, cover and details sit closer, as one group. */}
+      <div className="flex flex-col gap-6 sm:gap-14">
+        <header className="flex flex-col gap-2">
+          <h1 className="font-serif text-4xl leading-tight font-medium tracking-[-0.6px]">
+            {project.title}
+          </h1>
+          <p className="font-mono text-[14px] leading-5 text-balance text-dim uppercase">
+            {project.summary}
+          </p>
+        </header>
 
-      {project.cover ? (
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-chip">
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            fill
-            sizes="(max-width: 688px) 100vw, 640px"
-            className="object-cover"
-            priority
-          />
-        </div>
-      ) : (
-        <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-chip text-sm text-dim">
-          Cover coming soon
-        </div>
-      )}
-
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
-        {[
-          ["Role", project.role],
-          ["Client", project.client],
-          ["Year", project.year],
-        ].map(([label, value]) => (
-          <div key={label} className="flex flex-col">
-            <dt className="text-dim">{label}</dt>
-            <dd>{value}</dd>
+        {project.cover ? (
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-chip">
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              sizes="(max-width: 688px) 100vw, 640px"
+              className="object-cover"
+              priority
+            />
           </div>
-        ))}
-      </dl>
+        ) : (
+          <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-chip text-sm text-dim">
+            Cover coming soon
+          </div>
+        )}
+
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
+          {[
+            ["Role", project.role],
+            ["Client", project.client],
+            ["Year", project.year],
+          ].map(([label, value]) => (
+            <div key={label} className="flex flex-col">
+              <dt className="text-dim">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
       {/* Projects without a written story yet show just the header, cover and details. */}
       {project.story && (
