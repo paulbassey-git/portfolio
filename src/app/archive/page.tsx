@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "More work — Paul Bassey" };
 type Card = {
   title: string;
   summary: string;
+  kind: string;
   year: string;
   cover?: { src: string; alt: string };
 };
@@ -60,10 +61,15 @@ function ProjectCard({ project: p, eager }: { project: Card; eager?: boolean }) 
       </div>
       <div className="flex flex-col text-sm leading-5">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3">
-          <h2 className="font-medium">{p.title}</h2>
+          <h2 className="text-pretty font-medium">
+            {p.title} <span className="font-normal text-dim">({p.kind})</span>
+          </h2>
           <span className="shrink-0 text-dim">{p.year}</span>
         </div>
-        <p className="mt-1 text-pretty text-dim">{p.summary}</p>
+        {/* Skipped where it would only repeat the brackets above. */}
+        {p.summary !== p.kind && (
+          <p className="mt-1 text-pretty text-dim">{p.summary}</p>
+        )}
       </div>
     </article>
   );
