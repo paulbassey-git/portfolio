@@ -21,6 +21,8 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
+  /** The kind of work, shown with the year on the More work covers. */
+  kind: string;
   year: string;
   role: string;
   client: string;
@@ -36,6 +38,7 @@ export const selectedWork: Project[] = [
     slug: "filos",
     title: "FILOS",
     summary: "A neobank for pet people, with an AI that speaks as your pet",
+    kind: "Mobile app design",
     year: "2025",
     role: "Senior Designer",
     client: "MadeKnowhere",
@@ -49,6 +52,7 @@ export const selectedWork: Project[] = [
     slug: "settle",
     title: "Settle",
     summary: "Brand and product for housing newcomers to Canada",
+    kind: "Brand & product design",
     year: "2025",
     role: "Design Lead",
     client: "OneStudios",
@@ -62,6 +66,7 @@ export const selectedWork: Project[] = [
     slug: "litnum",
     title: "Litnum",
     summary: "Identity and app for Canada ↔ Nigeria payments",
+    kind: "Brand & product design",
     year: "2025",
     role: "Design Lead",
     client: "OneStudios",
@@ -75,6 +80,7 @@ export const selectedWork: Project[] = [
     slug: "ferify",
     title: "Ferify",
     summary: "Fare estimates so commuters stop guessing",
+    kind: "Mobile app design",
     year: "2025",
     role: "Product Designer",
     client: "Ferify",
@@ -88,6 +94,7 @@ export const selectedWork: Project[] = [
     slug: "carbon",
     title: "Carbon Car Care",
     summary: "Campaigns across 20+ branches in 4 countries",
+    kind: "Campaign design",
     year: "2025 – 2026",
     role: "Solo Designer",
     client: "Carbon Car Care",
@@ -101,6 +108,7 @@ export const selectedWork: Project[] = [
     slug: "bloom",
     title: "Bloom",
     summary: "Web3 product design",
+    kind: "Product design",
     year: "2023 – 2024",
     role: "Product Designer",
     client: "Bloom",
@@ -121,6 +129,7 @@ export const archive = [
   {
     title: "CapStack",
     summary: "Brand and website for business valuation",
+    kind: "Brand & website design",
     year: "2026",
     cover: {
       src: framer("0b0vxJ8gEVeXk0NWsUvtetLCias.jpg"),
@@ -130,6 +139,7 @@ export const archive = [
   {
     title: "Nayma",
     summary: "Fragrance and skincare identity",
+    kind: "Brand identity",
     year: "2026",
     cover: {
       src: framer("hnUO4LVwdBhw31aOtH5p266q84.jpg"),
@@ -139,6 +149,7 @@ export const archive = [
   {
     title: "Zenyoga",
     summary: "Website design",
+    kind: "Website design",
     year: "2024",
     cover: {
       src: framer("oR3roG4YXzgXDUqky3CcV4x3Q.jpg"),
@@ -148,6 +159,7 @@ export const archive = [
   {
     title: "Loanspot",
     summary: "App design",
+    kind: "App design",
     year: "2024",
     cover: {
       src: framer("US2OFrPhS8gebUb1k0NakG99igQ.jpg"),
