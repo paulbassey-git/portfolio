@@ -26,7 +26,7 @@ export default function Archive() {
           <li key={p.slug}>
             <Link
               href={`/work/${p.slug}`}
-              className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               <ProjectCard project={p} eager={i < 4} />
             </Link>
@@ -44,7 +44,7 @@ export default function Archive() {
 
 function ProjectCard({ project: p, eager }: { project: Card; eager?: boolean }) {
   return (
-    <article className="flex flex-col gap-3">
+    <article className="group flex flex-col gap-3">
       <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-chip">
         {p.cover && (
           <Image
@@ -55,13 +55,13 @@ function ProjectCard({ project: p, eager }: { project: Card; eager?: boolean }) 
             loading={eager ? "eager" : "lazy"}
             // Framer's own image server already sizes and compresses these.
             unoptimized={p.cover.src.startsWith("https://framerusercontent.com")}
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.06] motion-reduce:transition-none"
           />
         )}
       </div>
       <div className="flex flex-col text-sm leading-5">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3">
-          <h2 className="font-medium group-hover:underline">{p.title}</h2>
+          <h2 className="font-medium">{p.title}</h2>
           <span className="shrink-0 text-dim">{p.year}</span>
         </div>
         <p className="mt-1 text-pretty text-dim">{p.summary}</p>
