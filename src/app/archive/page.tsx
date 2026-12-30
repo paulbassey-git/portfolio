@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { archive, selectedWork } from "@/lib/projects";
 
 export const metadata: Metadata = { title: "More work — Paul Bassey" };
+
+type Card = {
+  title: string;
+  summary: string;
+  year: string;
+  cover?: { src: string; alt: string };
+};
 
 export default function Archive() {
   return (
@@ -12,27 +20,52 @@ export default function Archive() {
         ← Paul Bassey
       </Link>
       <h1 className="font-serif text-3xl font-medium tracking-[-0.5px]">More work</h1>
-      <ul className="flex flex-col">
-        {/* Every project: the case studies first (linked), then the rest. */}
-        {selectedWork.map((p) => (
-          <li key={p.slug} className="border-t border-line">
-            <Link href={`/work/${p.slug}`} className="group flex justify-between gap-4 py-3">
-              <span>
-                <span className="group-hover:underline">{p.title}</span> <span className="text-dim">— {p.summary}</span>
-              </span>
-              <span className="shrink-0 text-dim">{p.year} ↗</span>
+      {/* Every project, two on a row: the case studies first (linked), then the rest. */}
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10">
+        {selectedWork.map((p, i) => (
+          <li key={p.slug}>
+            <Link
+              href={`/work/${p.slug}`}
+              className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              <ProjectCard project={p} eager={i < 4} />
             </Link>
           </li>
         ))}
         {archive.map((p) => (
-          <li key={p.title} className="flex justify-between gap-4 border-t border-line py-3">
-            <span>
-              {p.title} <span className="text-dim">— {p.summary}</span>
-            </span>
-            <span className="shrink-0 text-dim">{p.year}</span>
+          <li key={p.title}>
+            <ProjectCard project={p} />
           </li>
         ))}
       </ul>
     </main>
+  );
+}
+
+function ProjectCard({ project: p, eager }: { project: Card; eager?: boolean }) {
+  return (
+    <article className="flex flex-col gap-3">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-chip">
+        {p.cover && (
+          <Image
+            src={p.cover.src}
+            alt={p.cover.alt}
+            fill
+            sizes="(max-width: 688px) 50vw, 308px"
+            loading={eager ? "eager" : "lazy"}
+            // Framer's own image server already sizes and compresses these.
+            unoptimized={p.cover.src.startsWith("https://framerusercontent.com")}
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        )}
+      </div>
+      <div className="flex flex-col text-sm leading-5">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3">
+          <h2 className="font-medium group-hover:underline">{p.title}</h2>
+          <span className="shrink-0 text-dim">{p.year}</span>
+        </div>
+        <p className="mt-1 text-pretty text-dim">{p.summary}</p>
+      </div>
+    </article>
   );
 }

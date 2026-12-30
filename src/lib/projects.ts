@@ -113,15 +113,47 @@ export const selectedWork: Project[] = [
   },
 ];
 
+/** Covers Paul set on his Framer site, served from there at the width we need. */
+const framer = (file: string) =>
+  `https://framerusercontent.com/images/${file}?scale-down-to=1024`;
+
 export const archive = [
   {
     title: "CapStack",
     summary: "Brand and website for business valuation",
     year: "2026",
+    cover: {
+      src: framer("0b0vxJ8gEVeXk0NWsUvtetLCias.jpg"),
+      alt: "Lime and black Capstack business cards on folded green card",
+    },
   },
-  { title: "Nayma", summary: "Fragrance and skincare identity", year: "2026" },
-  { title: "Zenyoga", summary: "Website design", year: "2024" },
-  { title: "Loanspot", summary: "App design", year: "2024" },
+  {
+    title: "Nayma",
+    summary: "Fragrance and skincare identity",
+    year: "2026",
+    cover: {
+      src: framer("hnUO4LVwdBhw31aOtH5p266q84.jpg"),
+      alt: "Three Nayma hydration cream bottles in purple, pink and pearl",
+    },
+  },
+  {
+    title: "Zenyoga",
+    summary: "Website design",
+    year: "2024",
+    cover: {
+      src: framer("oR3roG4YXzgXDUqky3CcV4x3Q.jpg"),
+      alt: "Zenyoga homepage on a laptop resting on a tan leather sofa",
+    },
+  },
+  {
+    title: "Loanspot",
+    summary: "App design",
+    year: "2024",
+    cover: {
+      src: framer("US2OFrPhS8gebUb1k0NakG99igQ.jpg"),
+      alt: "Loanspot dashboard on a laptop, with loan totals and charts",
+    },
+  },
 ];
 
 export const experience = [
