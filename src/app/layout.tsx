@@ -1,7 +1,9 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono, Nothing_You_Could_Do } from "next/font/google";
 import localFont from "next/font/local";
+import { InlineScript } from "@/components/inline-script";
 import { Loader } from "@/components/loader";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,9 +34,6 @@ const title = "Paul Bassey — Brand and product designer";
 const description =
   "Brand and product designer in Lagos. Design Lead at OneStudios, helping fintech and consumer teams go from idea to launch.";
 
-// Phone browsers tint their address bar to match the page.
-export const viewport: Viewport = { themeColor: "#fafaf8" };
-
 export const metadata: Metadata = {
   // Share images need an absolute address: Vercel's production domain when
   // deployed, localhost otherwise.
@@ -53,9 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // The theme script adds `dark` here before React starts.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${geistSerif.variable} ${script.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
+        <InlineScript html={themeScript} />
         <Loader />
         {children}
       </body>

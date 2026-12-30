@@ -48,6 +48,13 @@ const IDLE_SECONDS_PER_PROJECT = 7;
 // and can tap again once it has moved this far away.
 const TAP_WITHIN = 0.06;
 const TAP_REARM = 0.4;
+// Tags (kind of work and year). With a mouse, the project under it shows its
+// tag. On touch screens the one in the middle does: it appears this close to
+// the middle (world units) and goes again once it has moved this far away.
+const TAG_WITHIN = 0.3;
+const TAG_AWAY = 0.45;
+// How far a tag sits from its cover's corner, and from the screen's edge.
+const TAG_INSET = 12;
 // World units → CSS: px per unit is this many cqw of the stage width.
 const UNIT_CQW = 24.353;
 // Framer fades the slider's outer 117px of 1028px into the page.
@@ -109,6 +116,8 @@ export function ProjectSlider({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const flatRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const tagsRef = useRef<HTMLDivElement>(null);
+  const tagRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const api = useRef<{ go: (i: number) => void; active: number } | null>(null);
   // At the bottom of the page the handwritten "scroll down" turns into
   // "scroll up" and takes the reader back to the top.
@@ -208,6 +217,12 @@ export function ProjectSlider({
     let lastInput = 0,
       hovering = false,
       held = false;
+    // Tags: where the mouse is, the link with keyboard focus, and the tag shown.
+    const canHover = window.matchMedia("(hover: hover)");
+    let mouseX = 0,
+      mouseY = 0,
+      focused = -1,
+      tagged = -1;
     const kick = (x: number) => {
       I = Math.min(1, I + x);
       lastInput = performance.now();
@@ -339,6 +354,38 @@ export function ProjectSlider({
       }
       wasNearest = nearestIndex;
       wasAt = at;
+
+      let show = -1;
+      if (started) {
+        if (hovering) show = indexAt(mouseX, mouseY) ?? -1;
+        else if (focused >= 0) show = focused;
+        else if (
+          !canHover.matches &&
+          nearest < (tagged === nearestIndex ? TAG_AWAY : TAG_WITHIN)
+        )
+          show = nearestIndex;
+      }
+      if (show !== tagged) {
+        tagRefs.current[tagged]?.removeAttribute("data-show");
+        tagRefs.current[show]?.setAttribute("data-show", "");
+        tagged = show;
+      }
+      if (tagsRef.current)
+        tagsRef.current.style.top = `${stage.offsetTop + stage.clientHeight / 2}px`;
+      // Bottom left of its cover, or as far left as is still on screen.
+      const edge = Math.min(width, window.innerWidth) / 2 - TAG_INSET;
+      for (let i = 0; i < n; i++) {
+        const tag = tagRefs.current[i];
+        if (!tag) continue;
+        const side = (w[i] * unit) / 2 - TAG_INSET;
+        const mid = positions[i] * unit;
+        const x = Math.min(
+          Math.max(mid - side, -edge),
+          mid + side - tag.offsetWidth,
+        );
+        const y = (h[i] * unit) / 2 - TAG_INSET - tag.offsetHeight;
+        tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      }
       if (started)
         glr?.render(
           width,
@@ -381,7 +428,17 @@ export function ProjectSlider({
       return null;
     };
     const onEnter = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") hovering = true;
+      if (e.pointerType !== "mouse") return;
+      hovering = true;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    };
+    const onFocus = (e: FocusEvent) => {
+      const link = (e.target as HTMLElement).closest<HTMLElement>("a[data-index]");
+      focused = link?.matches(":focus-visible") ? Number(link.dataset.index) : -1;
+    };
+    const onBlur = () => {
+      focused = -1;
     };
     const onLeave = () => {
       hovering = false;
@@ -399,6 +456,8 @@ export function ProjectSlider({
       if (!touch) stage.style.cursor = "grabbing";
     };
     const onMove = (e: PointerEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
       if (!dragging) {
         if (e.pointerType === "touch") return;
         const over = indexAt(e.clientX, e.clientY);
@@ -478,6 +537,8 @@ export function ProjectSlider({
     window.addEventListener("pointercancel", onCancel);
     stage.addEventListener("click", onClick, true);
     stage.addEventListener("keydown", onKey);
+    stage.addEventListener("focusin", onFocus);
+    stage.addEventListener("focusout", onBlur);
     raf = requestAnimationFrame(frame);
 
     return () => {
@@ -496,6 +557,8 @@ export function ProjectSlider({
       window.removeEventListener("pointercancel", onCancel);
       stage.removeEventListener("click", onClick, true);
       stage.removeEventListener("keydown", onKey);
+      stage.removeEventListener("focusin", onFocus);
+      stage.removeEventListener("focusout", onBlur);
     };
   }, [layout, projects]);
 
@@ -543,7 +606,7 @@ export function ProjectSlider({
           role="region"
           aria-roledescription="carousel"
           aria-label="Selected work. Drag, scroll or use the arrow keys."
-          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y sm:-mt-[22px] sm:mb-[22px] max-sm:left-1/2 max-sm:mt-[-47px] max-sm:mb-[-55px] max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_#111]"
+          className="relative mx-auto w-full max-w-[1028px] cursor-grab touch-pan-y sm:-mt-[22px] sm:mb-[22px] max-sm:left-1/2 max-sm:mt-[-47px] max-sm:mb-[-55px] max-sm:w-[180vw] max-sm:max-w-none max-sm:-translate-x-1/2 select-none overflow-hidden outline-none [container-type:inline-size] focus-visible:shadow-[inset_0_0_0_2px_var(--ink)]"
           style={{
             aspectRatio: `${FRAME_W} / ${VISIBLE_H}`,
             // Both fades apply together (intersect multiplies them).
@@ -591,13 +654,36 @@ export function ProjectSlider({
               data-index={i}
               href={`/work/${p.slug}`}
               draggable={false}
-              aria-label={`${p.title}, case study`}
+              aria-label={`${p.title}, ${p.kind}, ${p.year}, case study`}
               className="absolute top-1/2 left-1/2 block size-0 outline-offset-2"
             />
           ))}
           <p aria-live="polite" aria-atomic="true" className="sr-only">
             Slide {active + 1} of {projects.length}
           </p>
+        </div>
+
+        {/* What each project is and when. Outside the stage too, so a tag on a
+          faded side project still reads; the frame loop places and shows them. */}
+        <div
+          ref={tagsRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 z-10 size-0"
+        >
+          {projects.map((p, i) => (
+            <span
+              key={p.slug}
+              ref={(el) => {
+                tagRefs.current[i] = el;
+              }}
+              className="group/tag absolute top-0 left-0"
+            >
+              <span className="flex translate-y-1.5 gap-2 rounded-[6px] bg-paper px-2 py-1 font-mono text-xs leading-4 whitespace-nowrap text-ink uppercase opacity-0 ring-1 ring-ink/8 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-show/tag:translate-y-0 group-data-show/tag:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none">
+                {p.kind}
+                <span className="text-dim">{p.year}</span>
+              </span>
+            </span>
+          ))}
         </div>
 
         {/* Outside the stage so the edge fade doesn't touch it; sits in the empty
@@ -663,7 +749,7 @@ function ArrowButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-[#e2e1dc] bg-white text-ink hover:bg-[#f1f0ec]"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-[#e2e1dc] bg-white text-ink hover:bg-[#f1f0ec] dark:border-[#313131] dark:bg-[#272727] dark:hover:bg-[#313131]"
     >
       <svg
         width="16"

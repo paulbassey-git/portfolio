@@ -46,11 +46,12 @@ export function RainbowLink({
   );
 }
 
-// Secondary version: white with the same rainbow glow and edge.
+// Secondary version: white (near black in dark mode) with the same rainbow glow and edge.
 export const rainbowSecondaryClasses = cn(
   rainbowButtonClasses,
   "border border-ink/10 border-b-transparent text-ink",
-  "bg-[linear-gradient(#fff,#fff),linear-gradient(#fff_50%,rgba(255,255,255,0.6)_80%,rgba(0,0,0,0)),linear-gradient(90deg,var(--rb-1),var(--rb-2),var(--rb-3),var(--rb-4),var(--rb-5))]",
+  "bg-[linear-gradient(#fff,#fff),linear-gradient(#fff_50%,rgba(255,255,255,0.6)_80%,rgba(0,0,0,0)),linear-gradient(90deg,var(--rb-1),var(--rb-2),var(--rb-3),var(--rb-4),var(--rb-5))]",  // In dark mode the main button turns white, so this one goes dark.
+  "dark:bg-[linear-gradient(#272727,#272727),linear-gradient(#272727_50%,rgba(39,39,39,0.6)_80%,rgba(39,39,39,0)),linear-gradient(90deg,var(--rb-1),var(--rb-2),var(--rb-3),var(--rb-4),var(--rb-5))]",
 );
 
 export function RainbowSecondaryLink({

@@ -101,7 +101,7 @@ export function MotionVideo({ src, poster, label, caption }: MotionClip) {
             type="button"
             onClick={toggle}
             aria-label={playing ? "Pause video" : "Play video"}
-            className="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-full bg-ink/80 text-paper transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-full bg-[#111]/80 text-[#fafaf8] transition-colors hover:bg-[#111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
           >
             {playing ? (
               <Pause aria-hidden className="size-4 fill-current" strokeWidth={0} />

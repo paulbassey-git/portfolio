@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { PageTop } from "@/components/page-top";
 import { archive, selectedWork } from "@/lib/projects";
 
 export const metadata: Metadata = { title: "More work — Paul Bassey" };
@@ -9,7 +10,6 @@ export const metadata: Metadata = { title: "More work — Paul Bassey" };
 type Card = {
   title: string;
   summary: string;
-  kind: string;
   year: string;
   cover?: { src: string; alt: string };
 };
@@ -17,9 +17,7 @@ type Card = {
 export default function Archive() {
   return (
     <main className="mx-auto flex w-full max-w-[688px] flex-col gap-10 px-4 sm:px-6 py-18 max-sm:gap-6 max-sm:pt-10 text-[15px] leading-6">
-      <Link href="/" className="text-sm text-dim hover:text-ink">
-        ← Paul Bassey
-      </Link>
+      <PageTop />
       <h1 className="font-serif text-3xl font-medium tracking-[-0.5px]">More work</h1>
       {/* Every project, two on a row: the case studies first (linked), then the rest. */}
       <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10">
@@ -59,13 +57,6 @@ function ProjectCard({ project: p, eager }: { project: Card; eager?: boolean }) 
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.06] motion-reduce:transition-none"
           />
         )}
-        {/* What it is and when: on hover, or when its link has keyboard focus. */}
-        <p className="pointer-events-none absolute bottom-3 left-3 flex translate-y-1.5 gap-2 rounded-full bg-paper px-2.5 py-1 font-mono text-xs leading-4 whitespace-nowrap uppercase opacity-0 ring-1 ring-ink/8 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 in-focus-visible:translate-y-0 in-focus-visible:opacity-100 max-sm:hidden motion-reduce:translate-y-0 motion-reduce:transition-none">
-          {p.kind}
-          <span aria-hidden="true" className="text-dim">
-            {p.year}
-          </span>
-        </p>
       </div>
       <div className="flex flex-col text-sm leading-5">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3">

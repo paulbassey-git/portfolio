@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectSlider } from "@/components/project-slider";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   RainbowLink,
   RainbowSecondaryLink,
@@ -40,6 +41,7 @@ export default function Home() {
               Product designer based in Lagos, NG
             </span>
           </div>
+          <ThemeToggle className="-mr-3 ml-auto" />
         </div>
 
         <h1

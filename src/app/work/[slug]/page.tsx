@@ -6,6 +6,7 @@ import { Suspense } from "react";
 
 import { Lounger } from "@/components/lounger";
 import { MotionVideo } from "@/components/motion-video";
+import { PageTop } from "@/components/page-top";
 import {
   RainbowLink,
   rainbowSecondaryClasses,
@@ -32,12 +33,7 @@ export default function CaseStudy(props: PageProps<"/work/[slug]">) {
     // Clipped at the screen edge: the drawing turns and flies past the column.
     <main className="w-full overflow-x-clip">
       <div className="mx-auto flex w-full max-w-[688px] flex-col gap-14 px-4 sm:px-6 py-18 max-sm:gap-10 max-sm:pt-10 text-[15px] leading-6">
-        <Link
-          href="/"
-          className="text-sm text-dim hover:text-ink max-sm:-mb-4"
-        >
-          ← Paul Bassey
-        </Link>
+        <PageTop className="max-sm:-mb-4" />
         {/* The project is read from the URL inside Suspense so navigations stay instant. */}
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <CaseStudyBody params={props.params} />

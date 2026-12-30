@@ -21,7 +21,7 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
-  /** The kind of work, shown with the year on the More work covers. */
+  /** The kind of work, shown with the year in the slider's tag. */
   kind: string;
   year: string;
   role: string;
@@ -129,7 +129,6 @@ export const archive = [
   {
     title: "CapStack",
     summary: "Brand and website for business valuation",
-    kind: "Brand & website design",
     year: "2026",
     cover: {
       src: framer("0b0vxJ8gEVeXk0NWsUvtetLCias.jpg"),
@@ -139,7 +138,6 @@ export const archive = [
   {
     title: "Nayma",
     summary: "Fragrance and skincare identity",
-    kind: "Brand identity",
     year: "2026",
     cover: {
       src: framer("hnUO4LVwdBhw31aOtH5p266q84.jpg"),
@@ -149,7 +147,6 @@ export const archive = [
   {
     title: "Zenyoga",
     summary: "Website design",
-    kind: "Website design",
     year: "2024",
     cover: {
       src: framer("oR3roG4YXzgXDUqky3CcV4x3Q.jpg"),
@@ -159,7 +156,6 @@ export const archive = [
   {
     title: "Loanspot",
     summary: "App design",
-    kind: "App design",
     year: "2024",
     cover: {
       src: framer("US2OFrPhS8gebUb1k0NakG99igQ.jpg"),

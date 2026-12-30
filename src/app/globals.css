@@ -12,11 +12,11 @@
   --font-serif: var(--font-geist-serif);
   --font-script: var(--font-handwriting);
   --font-heading: var(--font-geist-serif);
-  --color-paper: #fafaf8;
-  --color-ink: #111111;
-  --color-dim: #5f5f5b;
-  --color-line: #ecece8;
-  --color-chip: #e7e5df;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
   --color-color-1: hsl(var(--color-1));
   --color-color-2: hsl(var(--color-2));
   --color-color-3: hsl(var(--color-3));
@@ -75,8 +75,14 @@
   --color-3: 210 100% 63%;
   --color-4: 195 100% 63%;
   --color-5: 90 100% 63%;
-  --background: #fafaf8;
-  --foreground: #111111;
+  color-scheme: light;
+  --paper: #fafaf8;
+  --ink: #111111;
+  --dim: #5f5f5b;
+  --line: #ecece8;
+  --chip: #e7e5df;
+  --background: var(--paper);
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -110,8 +116,14 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --paper: #181818;
+  --ink: #f5f5f3;
+  --dim: #a6a6a2;
+  --line: #313131;
+  --chip: #272727;
+  --background: var(--paper);
+  --foreground: var(--ink);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
