@@ -37,8 +37,7 @@ export default function About() {
         <p>
           I was born and live in Lagos, Nigeria. Early on, I joined Bloom as a
           mid-level product designer, creating UX solutions for a Web3 app that
-          lets people collectively own NFTs, among other features, from 2023 to
-          2024.
+          lets people collectively own NFTs, among other features, in 2024.
         </p>
         <p>
           My leadership role started in June 2025, when I joined OneStudios

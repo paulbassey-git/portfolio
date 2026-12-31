@@ -32,7 +32,7 @@ const geistSerif = localFont({
 
 const title = "Paul Bassey — Brand and product designer";
 const description =
-  "Brand and product designer in Lagos. Design Lead at OneStudios, helping fintech and consumer teams go from idea to launch.";
+  "Brand and product designer in Lagos. Senior designer at MadeKnowhere, helping fintech and consumer teams go from idea to launch.";
 
 export const metadata: Metadata = {
   // Share images need an absolute address: Vercel's production domain when

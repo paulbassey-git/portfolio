@@ -62,7 +62,9 @@ function ProjectCard({ project: p, eager }: { project: Card; eager?: boolean }) 
       <div className="flex flex-col text-sm leading-5">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3">
           <h2 className="text-pretty font-medium">
-            {p.title} <span className="font-normal text-dim">({p.kind})</span>
+            {p.title} <span className="font-mono text-xs leading-5 font-normal text-dim uppercase max-sm:block max-sm:text-[11px]">
+              ({p.kind})
+            </span>
           </h2>
           <span className="shrink-0 text-dim">{p.year}</span>
         </div>

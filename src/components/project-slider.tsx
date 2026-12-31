@@ -218,7 +218,9 @@ export function ProjectSlider({
       hovering = false,
       held = false;
     // Tags: where the mouse is, the link with keyboard focus, and the tag shown.
-    const canHover = window.matchMedia("(hover: hover)");
+    // A real mouse settles it whatever the screen claims to be: from then on
+    // tags only follow the mouse, until a finger touches the slider.
+    let byTouch = !window.matchMedia("(hover: hover)").matches;
     let mouseX = 0,
       mouseY = 0,
       focused = -1,
@@ -263,9 +265,21 @@ export function ProjectSlider({
     };
     api.current = { go, active: 0 };
 
+    // Tag sizes, kept here so the frame loop never has to stop and measure.
+    const tagSize = projects.map(() => [0, 0]);
+    const tagSizes = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        const el = target as HTMLSpanElement;
+        const i = tagRefs.current.indexOf(el);
+        if (i >= 0) tagSize[i] = [el.offsetWidth, el.offsetHeight];
+      }
+    });
+    for (const tag of tagRefs.current) if (tag) tagSizes.observe(tag);
+
     const positions = new Array<number>(n).fill(0);
     let wasNearest = -1,
       wasAt = 0;
+    let drawn = "";
     const frame = (time: number) => {
       raf = requestAnimationFrame(frame);
       const motion = !reduce.matches;
@@ -360,7 +374,7 @@ export function ProjectSlider({
         if (hovering) show = indexAt(mouseX, mouseY) ?? -1;
         else if (focused >= 0) show = focused;
         else if (
-          !canHover.matches &&
+          byTouch &&
           nearest < (tagged === nearestIndex ? TAG_AWAY : TAG_WITHIN)
         )
           show = nearestIndex;
@@ -371,9 +385,12 @@ export function ProjectSlider({
         tagged = show;
       }
       if (tagsRef.current)
-        tagsRef.current.style.top = `${stage.offsetTop + stage.clientHeight / 2}px`;
+        tagsRef.current.style.top = `${Math.round(stage.offsetTop + stage.clientHeight / 2)}px`;
       // Bottom left of its cover, or as far left as is still on screen.
       const edge = Math.min(width, window.innerWidth) / 2 - TAG_INSET;
+      // Whole screen pixels only, or the small type goes soft.
+      const dpr = window.devicePixelRatio || 1;
+      const crisp = (v: number) => Math.round(v * dpr) / dpr;
       for (let i = 0; i < n; i++) {
         const tag = tagRefs.current[i];
         if (!tag) continue;
@@ -381,12 +398,16 @@ export function ProjectSlider({
         const mid = positions[i] * unit;
         const x = Math.min(
           Math.max(mid - side, -edge),
-          mid + side - tag.offsetWidth,
+          mid + side - tagSize[i][0],
         );
-        const y = (h[i] * unit) / 2 - TAG_INSET - tag.offsetHeight;
-        tag.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const y = (h[i] * unit) / 2 - tagSize[i][1];
+        tag.style.transform = `translate(${crisp(x)}px,${crisp(y)}px)`;
       }
-      if (started)
+      // Only draw when something moved: a strip at rest leaves the graphics chip
+      // free for the tag's animation.
+      const view = `${width},${stage.clientHeight},${window.devicePixelRatio},${(strength * 1000).toFixed(0)},${positions.map((v) => (v * unit * 8).toFixed(0))}`;
+      if (started && view !== drawn) {
+        drawn = view;
         glr?.render(
           width,
           stage.clientHeight,
@@ -395,6 +416,7 @@ export function ProjectSlider({
           dt,
           half + MAX_H * ASPECT,
         );
+      }
     };
 
     // Wheel.
@@ -430,6 +452,7 @@ export function ProjectSlider({
     const onEnter = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       hovering = true;
+      byTouch = false;
       mouseX = e.clientX;
       mouseY = e.clientY;
     };
@@ -448,6 +471,8 @@ export function ProjectSlider({
       held = true;
       lastInput = performance.now();
       touch = e.pointerType === "touch";
+      byTouch = touch;
+      if (touch) hovering = false;
       dragging = true;
       startX = lastX = e.clientX;
       lastDx = 0;
@@ -458,6 +483,12 @@ export function ProjectSlider({
     const onMove = (e: PointerEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      if (e.pointerType === "mouse") {
+        byTouch = false;
+        focused = -1;
+        // Checked on every move, in case the browser skipped a "leave" event.
+        hovering = stage.contains(e.target as Node);
+      }
       if (!dragging) {
         if (e.pointerType === "touch") return;
         const over = indexAt(e.clientX, e.clientY);
@@ -477,6 +508,7 @@ export function ProjectSlider({
     // cancels the pointer, so drop the drag and let the strip settle.
     const onCancel = () => {
       held = false;
+      hovering = false;
       lastInput = performance.now();
       if (!dragging) return;
       dragging = false;
@@ -532,6 +564,7 @@ export function ProjectSlider({
     stage.addEventListener("pointerdown", onDown);
     stage.addEventListener("pointerenter", onEnter);
     stage.addEventListener("pointerleave", onLeave);
+    document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
@@ -544,6 +577,7 @@ export function ProjectSlider({
     return () => {
       cancelAnimationFrame(raf);
       if (timer) clearTimeout(timer);
+      tagSizes.disconnect();
       glr?.dispose();
       delete stage.dataset.ready;
       loader?.removeEventListener("animationend", onLoaderEnd);
@@ -552,6 +586,7 @@ export function ProjectSlider({
       stage.removeEventListener("pointerdown", onDown);
       stage.removeEventListener("pointerenter", onEnter);
       stage.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onCancel);
@@ -676,10 +711,13 @@ export function ProjectSlider({
               ref={(el) => {
                 tagRefs.current[i] = el;
               }}
-              className="group/tag absolute top-0 left-0"
+              // Reaches down to the cover's bottom edge and hides what is below
+              // it, so the tag rises out of that edge and sinks back into it.
+              style={{ paddingBottom: TAG_INSET }}
+              className="group/tag absolute top-0 left-0 [clip-path:inset(-20px_-20px_0_-20px)]"
             >
-              <span className="flex translate-y-1.5 gap-2 rounded-[6px] bg-paper px-2 py-1 font-mono text-xs leading-4 whitespace-nowrap text-ink uppercase opacity-0 ring-1 ring-ink/8 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-show/tag:translate-y-0 group-data-show/tag:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none">
-                {p.kind}
+              <span className="slider-tag flex gap-2 overflow-hidden rounded-[6px] bg-paper px-2 py-1 font-mono text-xs leading-4 whitespace-nowrap text-ink uppercase ring-1 ring-ink/8">
+                <span>{p.kind}</span>
                 <span className="text-dim">{p.year}</span>
               </span>
             </span>

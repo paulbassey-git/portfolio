@@ -49,11 +49,14 @@ export default function Home() {
           className="appear [--i:1] max-w-[560px] font-serif text-2xl leading-8 font-medium tracking-[-0.4px]"
         >
           I consider myself a designer at heart, and I enjoy building highly
-          polished, intuitive brands and products for intended users.{" "}
+          polished, intuitive brands and products for intended users.
+          {/* A wider space, not a margin: it vanishes when the link wraps. */}
+          <span data-arrows-skip className="[word-spacing:6px]">
+            {" "}
+          </span>
           <Link
             href="/about"
-            data-arrows-skip
-            className="font-mono text-[14px] font-normal tracking-normal whitespace-nowrap text-dim uppercase underline decoration-1 underline-offset-4 hover:text-ink"
+            className="font-mono text-[14px] font-normal tracking-normal whitespace-nowrap text-dim uppercase underline decoration-1 underline-offset-2 hover:text-ink"
           >
             More about me
           </Link>
