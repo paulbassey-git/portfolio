@@ -604,3 +604,33 @@ html[data-loaded] {
     transition: none;
   }
 }
+
+/* About: the hand waves for about a second, then rests, every 4 seconds. It
+   turns from the wrist. */
+.wave-hand {
+  display: inline-block;
+  transform-origin: 70% 75%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave-hand {
+    animation: wave-hand 4s ease-in-out 1s infinite;
+  }
+}
+@keyframes wave-hand {
+  0%,
+  30%,
+  100% {
+    transform: rotate(0deg);
+  }
+  5%,
+  15% {
+    transform: rotate(16deg);
+  }
+  10%,
+  20% {
+    transform: rotate(-10deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+}

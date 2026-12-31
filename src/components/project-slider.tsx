@@ -714,11 +714,12 @@ export function ProjectSlider({
               // Reaches down to the cover's bottom edge and hides what is below
               // it, so the tag rises out of that edge and sinks back into it.
               style={{ paddingBottom: TAG_INSET }}
-              className="group/tag absolute top-0 left-0 [clip-path:inset(-20px_-20px_0_-20px)]"
+              // (Not clip-path: that would stop the tag's blur seeing the cover.)
+              className="absolute top-0 left-0 -mx-0.5 overflow-clip px-0.5 pt-0.5"
             >
-              <span className="slider-tag flex gap-2 overflow-hidden rounded-[6px] bg-paper px-2 py-1 font-mono text-xs leading-4 whitespace-nowrap text-ink uppercase ring-1 ring-ink/8">
+              <span className="slider-tag flex gap-2 overflow-hidden rounded-[6px] bg-paper/70 px-2 py-1 backdrop-blur-[6px] font-mono text-xs leading-4 whitespace-nowrap text-ink uppercase ring-1 ring-ink/8">
                 <span>{p.kind}</span>
-                <span className="text-dim">{p.year}</span>
+                <span className="text-ink/80">{p.year}</span>
               </span>
             </span>
           ))}

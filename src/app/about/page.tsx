@@ -33,7 +33,9 @@ export default function About() {
 
       {/* Paul's bio, in his words. */}
       <section className="flex flex-col gap-5 text-dim">
-        <p className="text-ink">Hi, I’m Paul! 👋🏾</p>
+        <p className="text-ink">
+          Hi, I’m Paul! <span className="wave-hand">👋🏾</span>
+        </p>
         <p>
           I was born and live in Lagos, Nigeria. Early on, I joined Bloom as a
           mid-level product designer, creating UX solutions for a Web3 app that
@@ -42,11 +44,11 @@ export default function About() {
         <p>
           My leadership role started in June 2025, when I joined OneStudios
           (Canada) as a senior designer, and I was promoted to lead the design
-          team that August. 🚀
+          team that August.
         </p>
         <p>
           Today I’m a senior designer at MadeKnowhere, an agency where we ship
-          cool stuff. 😎 My latest project is the FILOS mobile app, a
+          cool stuff. My latest project is the FILOS mobile app, a
           pet-affinity neobank that blends everyday banking, rewards and custom
           cards with emotionally driven features, like per-pet sub-accounts and
           a first-person AI assistant that speaks as your pet.

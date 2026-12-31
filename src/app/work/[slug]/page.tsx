@@ -188,12 +188,21 @@ async function CaseStudyBody({
           <span className="text-sm text-dim">Next project</span>
           <span className="font-serif text-2xl leading-8 font-medium tracking-[-0.3px]">
             {next.title}{" "}
-            <span
+            {/* The back link's chevron, turned round and sized to the title. */}
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+              className="-ml-1 inline-block align-[-4px] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
             >
-              →
-            </span>
+              <path d="m6 3 5 5-5 5" />
+            </svg>
           </span>
         </span>
         {next.cover && (
